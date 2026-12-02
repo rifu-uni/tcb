@@ -1,0 +1,363 @@
+{
+  "photos": [
+    {
+      "filename": "WhatsApp Image 2026-11-23 at 11.11.44.jpeg",
+      "day": "Day 0",
+      "day_num": 0,
+      "timestamp": "2026-11-23 11:11:44",
+      "lighting": "diffuse",
+      "shot_type": "control_baseline",
+      "global_white_roi": [680, 725, 920, 815],
+      "beakers": [
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [508, 455, 550, 565],
+          "local_white_roi": [460, 770, 620, 845],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [1055, 500, 1255, 610],
+          "local_white_roi": [1250, 770, 1440, 850],
+          "volume_ml": 100.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.15.55.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11:15:55",
+      "lighting": "diffuse",
+      "shot_type": "control_baseline",
+      "global_white_roi": [330, 995, 515, 1070],
+      "beakers": [
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [185, 786, 218, 814],
+          "local_white_roi": [100, 1000, 270, 1075],
+          "volume_ml": 95.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [600, 805, 760, 875],
+          "local_white_roi": [560, 1000, 735, 1075],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.16.37.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11:16:37",
+      "lighting": "diffuse",
+      "shot_type": "comparison_4",
+      "global_white_roi": [740, 755, 890, 835],
+      "beakers": [
+        {
+          "label": "H1",
+          "group": "hematite",
+          "liquid_roi": [355, 390, 480, 545],
+          "local_white_roi": [270, 700, 440, 780],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [738, 445, 795, 565],
+          "local_white_roi": [570, 710, 715, 785],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [874, 435, 908, 560],
+          "local_white_roi": [920, 720, 1085, 795],
+          "volume_ml": 95.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [1185, 435, 1280, 565],
+          "local_white_roi": [1200, 730, 1390, 810],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.16.50.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11.16.50",
+      "lighting": "diffuse",
+      "shot_type": "comparison_4",
+      "global_white_roi": [635, 760, 745, 835],
+      "beakers": [
+        {
+          "label": "H1",
+          "group": "hematite",
+          "liquid_roi": [365, 450, 440, 515],
+          "local_white_roi": [275, 710, 420, 785],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [522, 460, 558, 485],
+          "local_white_roi": [475, 710, 610, 785],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [815, 455, 850, 510],
+          "local_white_roi": [770, 710, 905, 785],
+          "volume_ml": 95.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [905, 465, 960, 530],
+          "local_white_roi": [960, 710, 1105, 785],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.17.21.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11.17.21",
+      "lighting": "direct_sun",
+      "shot_type": "comparison_4",
+      "global_white_roi": [1125, 675, 1245, 735],
+      "beakers": [
+        {
+          "label": "H1",
+          "group": "hematite",
+          "liquid_roi": [565, 438, 632, 530],
+          "local_white_roi": [480, 725, 610, 775],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [765, 438, 794, 518],
+          "local_white_roi": [660, 710, 790, 760],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [832, 430, 854, 508],
+          "local_white_roi": [820, 700, 945, 750],
+          "volume_ml": 95.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [992, 420, 1038, 502],
+          "local_white_roi": [980, 690, 1105, 740],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.17.31.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11.17.31",
+      "lighting": "direct_sun",
+      "shot_type": "comparison_4",
+      "global_white_roi": [1255, 670, 1380, 725],
+      "beakers": [
+        {
+          "label": "H1",
+          "group": "hematite",
+          "liquid_roi": [325, 520, 440, 665],
+          "local_white_roi": [360, 855, 450, 890],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [658, 520, 705, 645],
+          "local_white_roi": [625, 840, 710, 880],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [950, 540, 968, 610],
+          "local_white_roi": [735, 835, 825, 870],
+          "volume_ml": 95.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [1028, 500, 1102, 630],
+          "local_white_roi": [1210, 740, 1340, 805],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.17.52.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11:17.52",
+      "lighting": "direct_sun",
+      "shot_type": "comparison_2",
+      "global_white_roi": [1060, 680, 1220, 745],
+      "beakers": [
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [664, 435, 684, 505],
+          "local_white_roi": [610, 720, 750, 770],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [832, 425, 878, 535],
+          "local_white_roi": [850, 700, 990, 755],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-24 at 11.18.08.jpeg",
+      "day": "Day 1",
+      "day_num": 1,
+      "timestamp": "2026-11-24 11:18:08",
+      "lighting": "direct_sun",
+      "shot_type": "comparison_2",
+      "global_white_roi": [1355, 680, 1520, 780],
+      "beakers": [
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [300, 460, 385, 520],
+          "local_white_roi": [50, 600, 150, 700],
+          "volume_ml": 100.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [760, 410, 905, 535],
+          "local_white_roi": [1180, 680, 1320, 780],
+          "volume_ml": 95.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-27 at 15.14.29.jpeg",
+      "day": "Day 4",
+      "day_num": 4,
+      "timestamp": "2026-11-27 15:14:29",
+      "lighting": "diffuse",
+      "shot_type": "control_baseline",
+      "global_white_roi": [355, 1020, 485, 1100],
+      "beakers": [
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [156, 710, 182, 825],
+          "local_white_roi": [150, 1000, 330, 1095],
+          "volume_ml": 82.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [508, 775, 635, 835],
+          "local_white_roi": [510, 1000, 690, 1095],
+          "volume_ml": 82.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-27 at 15.15.40.jpeg",
+      "day": "Day 4",
+      "day_num": 4,
+      "timestamp": "2026-11-27 15:15:40",
+      "lighting": "diffuse",
+      "shot_type": "comparison_4",
+      "global_white_roi": [745, 800, 855, 865],
+      "beakers": [
+        {
+          "label": "H1",
+          "group": "hematite",
+          "liquid_roi": [410, 600, 515, 650],
+          "local_white_roi": [320, 780, 500, 850],
+          "volume_ml": 82.0
+        },
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [660, 566, 680, 625],
+          "local_white_roi": [560, 780, 725, 850],
+          "volume_ml": 80.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [848, 580, 886, 665],
+          "local_white_roi": [875, 780, 1045, 850],
+          "volume_ml": 82.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [1145, 565, 1255, 665],
+          "local_white_roi": [1110, 780, 1295, 850],
+          "volume_ml": 82.0
+        }
+      ]
+    },
+    {
+      "filename": "WhatsApp Image 2026-11-27 at 15.15.56.jpeg",
+      "day": "Day 4",
+      "day_num": 4,
+      "timestamp": "2026-11-27 15:15:56",
+      "lighting": "diffuse",
+      "shot_type": "comparison_4",
+      "global_white_roi": [730, 815, 845, 880],
+      "beakers": [
+        {
+          "label": "H1",
+          "group": "hematite",
+          "liquid_roi": [295, 585, 425, 635],
+          "local_white_roi": [200, 810, 380, 880],
+          "volume_ml": 82.0
+        },
+        {
+          "label": "H2",
+          "group": "hematite",
+          "liquid_roi": [665, 558, 708, 588],
+          "local_white_roi": [520, 810, 700, 880],
+          "volume_ml": 80.0
+        },
+        {
+          "label": "C1",
+          "group": "control",
+          "liquid_roi": [865, 525, 930, 650],
+          "local_white_roi": [870, 800, 1045, 870],
+          "volume_ml": 82.0
+        },
+        {
+          "label": "C2",
+          "group": "control",
+          "liquid_roi": [1215, 495, 1355, 615],
+          "local_white_roi": [1180, 790, 1380, 860],
+          "volume_ml": 82.0
+        }
+      ]
+    }
+  ]
+}
