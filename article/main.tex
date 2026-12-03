@@ -159,6 +159,7 @@ que generan una mezcla íntima de $Fe(OH)_3$ y $Mg(OH)_2$ en proporción $2:1$, 
 
 \subsubsection{Lavado y secado}
 Al día siguiente se realizó el lavado del precipitado para eliminar los subproductos solubles, principalmente el $NH_4NO_3$ y los excedentes de nitratos, que podrían generar porosidad o fases secundarias durante la calcinación. \textbf{Objetivo:} purificar el precursor de hidróxidos. Se efectuaron 3 lavados con agua destilada, centrifugando a $8800\,\mathrm{rpm}$ durante 7 minutos en cada ciclo y decantando el sobrenadante (la centrifugación compacta el sólido y facilita retirar el sobrenadante sin perder precipitado; ver Fig.~\ref{fig:lavado_macerado}a).
+\\
 
 El sólido lavado se secó a $90^\circ C$ durante 12 horas para eliminar el agua absorbida, y luego se calcinó a $300^\circ C$ durante 2 horas para descomponer los hidróxidos y eliminar los restos de compuestos orgánicos y nitratos. \textbf{Objetivo:} secar sin descomponer el precursor y convertir los hidróxidos en el óxido mixto. En esta etapa el precursor se transforma según la reacción global
 \begin{equation}
@@ -223,7 +224,7 @@ $(1\,0\,10)$ & $71.95$ & --- & --- \\
 (220) & $75.41$ & --- & --- \\
 \hline
 \end{tabular}
-\caption{Indexación de planos $(hkl)$ y posiciones angulares $2\theta$ observadas para las fases de hematita y magnesioferrita (Cu K$\alpha$). Las filas emparejan reflexiones cercanas en ángulo entre ambas estructuras.}
+\caption{Indexación de planos $(hkl)$ y posiciones angulares $2\theta$ observadas para las fases de hematita y magnesioferrita (Cu K$\alpha$).}
 \label{tab:drx_planos}
 \end{table}
 \begin{multicols}{2}
@@ -269,7 +270,6 @@ La fracción de espinela permanece en $\approx 4$--$5\%$ en peso en ambas pasada
 \begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{6pt}
-\label{tab:fases}
 \begin{tabular}{lcc}
 \hline
  & XRD1 (400\ \textdegree C) & XRD2 (600\ \textdegree C) \\
@@ -287,6 +287,7 @@ Williamson--Hall: $\varepsilon$ & $0.0006 \pm 0.0010$ & $0.0019 \pm 0.0004$ \\
 \hline
 \end{tabular}
 \caption{Cuantificación de fases por Rietveld (HighScore Plus 3.0, factor Hill--Howard $S\,Z\,M\,V$) y análisis de tamaño de cristalito (Cu K$\alpha$, $\lambda = 1.5406$ \r{A}). Las fracciones y celdas provienen de HighScore Plus; FWHM y tamaños, del análisis de picos.}
+\label{tab:fases}
 \end{table}
 
 \begin{figure}[H]
@@ -325,14 +326,13 @@ Los resultados por reflexión (Tabla~\ref{tab:fases}) muestran crecimiento de $D
 
 El polvo se fijó sobre cinta conductora de carbono en un porta-muestras y se analizó en el microscopio electrónico de barrido (TESCAN VEGA3, 20 kV; Fig.~\ref{fig:sem_camara}). Las micrografías de la muestra calcinada a 400\ \textdegree C se segmentaron contrastando el algoritmo \textit{in-house} frente a dos bibliotecas de referencia (\texttt{scikit-image} y \texttt{pyclesperanto}) mediante los siguientes pasos:
 \begin{enumerate}
-    \item \textbf{Recorte de metadatos:} eliminación exacta de la barra inferior de información (\texttt{ImageStripSize} $= 90$ px) para asegurar la pureza del área analizada.
     \item \textbf{Nivelación y filtrado:} corrección morfológica de fondo (\textit{white top-hat}, radio 25 px) para compensar halos de carga, seguida de suavizado gaussiano ($\sigma = 2$ px).
     \item \textbf{Binarización:} umbralización automática de Otsu, apertura/cierre morfológicos y exclusión de granos cortados en los bordes.
     \item \textbf{Separación de aglomerados:} algoritmo \textit{watershed} compacto sobre mapa de distancias (\texttt{scikit-image}) o segmentación Voronoi--Otsu (\texttt{pyclesperanto}).
     \item \textbf{Medición granulométrica:} cálculo del diámetro circular equivalente $d = 2\sqrt{A/\pi}$ para regiones con $d > 5$ px, escalado según la calibración del equipo (13.51 nm/px a 20k$\times$ y 7.51 nm/px a 36k$\times$).
 \end{enumerate}
 
-Ambos métodos de referencia convergen estrechamente en la distribución combinada de 20k$\times$ y 36k$\times$ ($\Delta d_{50} < 1.5$ nm): \texttt{scikit-image} ($N = 587$ granos) arroja una mediana de $161.2$ nm y media de $170.8 \pm 3.0$ nm ($d_{10} = 87.6$ nm, $d_{90} = 263.6$ nm), mientras que \texttt{pyclesperanto} ($N = 635$ granos) entrega una mediana de $161.3$ nm y media de $162.9 \pm 2.3$ nm ($d_{10} = 90.2$ nm, $d_{90} = 227.7$ nm). La incertidumbre combina la estadística de conteo ($s_d/\sqrt{N}$) con el límite de resolución ($\approx 2$ px por grano).
+Ambos métodos de referencia convergen estrechamente en la distribución combinada de 20k$\times$ y 36k$\times$ ($\Delta d_{50} < 1.5$ nm, Figs.~\ref{fig:sem_seg} y~\ref{fig:semgrano}): \texttt{scikit-image} ($N = 587$ granos) arroja una mediana de $161.2$ nm y media de $170.8 \pm 3.0$ nm ($d_{10} = 87.6$ nm, $d_{90} = 263.6$ nm), mientras que \texttt{pyclesperanto} ($N = 635$ granos) entrega una mediana de $161.3$ nm y media de $162.9 \pm 2.3$ nm ($d_{10} = 90.2$ nm, $d_{90} = 227.7$ nm). La incertidumbre combina la estadística de conteo ($s_d/\sqrt{N}$) con el límite de resolución ($\approx 2$ px por grano).
 
 \begin{figure}[H]
     \centering
@@ -344,6 +344,13 @@ Ambos métodos de referencia convergen estrechamente en la distribución combina
 \end{multicols}
 \begin{figure}[H]
     \centering
+    \includegraphics[width=0.90\textwidth]{figs/sem_segmentation.png}
+    \caption{Comparación visual de la segmentación de granos sobre las micrografías SEM ($400$\,\si{\celsius}, 20k$\times$ arriba y 36k$\times$ abajo) mediante los tres pipelines evaluados: \textit{in-house} (recorte limpio de 90\,px), \texttt{scikit-image} (top-hat + watershed) y \texttt{pyclesperanto} (Voronoi--Otsu).}
+    \label{fig:sem_seg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.84\textwidth]{figs/sem_grain_distribution.pdf}
     \caption{Distribución de tamaños de grano y curvas lognormales comparando los pipelines robustos de segmentación (\texttt{scikit-image}, \texttt{pyclesperanto} e \textit{in-house} limpio) para las micrografías a 20k$\times$ y 36k$\times$ (muestra calcinada a 400\ \textdegree C).}
     \label{fig:semgrano}
@@ -351,6 +358,7 @@ Ambos métodos de referencia convergen estrechamente en la distribución combina
 \begin{multicols}{2}
 
 El tamaño de grano de SEM ($\approx 161$--$171$ nm) es sistemáticamente mayor que el tamaño de cristalito de Scherrer ($\approx 18$--$29$ nm): los granos observados son aglomerados policristalinos que contienen varios cristalitos coherentes, como es típico en polvos obtenidos por co-precipitación.
+
 
 \subsection{EDS/UV-Vis: Composición y relaciones másicas}
 
@@ -365,9 +373,30 @@ La cuantificación EDS obtenida directamente del equipo Bruker XFlash 410 (30 kV
 \end{figure}
 \begin{multicols}{2}
 
-En reflectancia difusa UV-Vis-NIR ($200$--$2500$ nm, esfera integradora; Fig.~\ref{fig:uvvis_spectrum}), el polvo presenta $R \approx 6.5\%$ en el visible 400--700 nm (pigmento oscuro café-rojizo) y una meseta NIR con $R \approx 0.37$ a 1500--2500 nm. El espectro se articula en torno a una \textbf{zona de cambio de detector a 1.55--1.78 eV (695--800 nm)}, donde el cruce PMT/InGaAs y la baja reflectancia ($R \approx 15\%$) producen artefactos y un ruido elevado (sombreado en gris en la Fig.~\ref{fig:tauc}). Por debajo de esa zona, el \textbf{régimen NIR previo al ruido (1.10--1.45 eV)} se asocia a transiciones de campo ligando del Fe$^{3+}$ ${}^{6}A_{1g} \rightarrow {}^{4}T_{1g}$ y a estados de espinela sub-bandgap ($E_g \approx 0.80$--$1.12$ eV). Por encima, en el régimen interband, tanto en la representación de Tauc directa ($n=2$) como en la indirecta ($n=1/2$) se observan \textbf{dos regímenes lineales}, correspondientes a las \textbf{dos fases} cuantificadas por DRX: para la espinela minoritaria MgFe$_2$O$_4$, el borde de menor energía extrapola a $E_{g,1} = 1.70 \pm 0.03$ eV ($n=2$, ventana 1.78--2.00 eV, $R^2=0.974$; $n=1/2$, ventana 2.02--2.28 eV a $y=0$, $E_{g,1} = 1.70 \pm 0.02$ eV, $R^2=0.989$); para la hematita mayoritaria $\alpha$-Fe$_2$O$_3$, la tangente pronunciada del borde extrapola a $E_{g,2} = 2.03 \pm 0.02$ eV a $y=0$ e intersección de línea base en $2.06 \pm 0.02$ eV ($n=2$, ventana 2.05--2.28 eV, $R^2=0.993$), mientras que en el gráfico indirecto ($n=1/2$) la intersección con la línea base sub-borde (1.78--2.00 eV, $R^2=0.997$) ocurre en $2.01 \pm 0.01$ eV, en excelente acuerdo con los valores de la literatura (hematita $\approx 2.0$--$2.2$ eV; MgFe$_2$O$_4$ $\approx 1.6$--$1.9$ eV). Al ser la hematita la fase mayoritaria, su señal domina el borde superior del espectro.
+En reflectancia difusa UV-Vis-NIR ($200$--$2500$ nm, esfera integradora; Fig.~\ref{fig:uvvis_spectrum}), el polvo muestra baja reflectancia en el visible (coloración oscura café-rojiza) y una meseta elevada en el NIR, separadas por una banda ruidosa en $1.55$--$1.78$ eV ($695$--$800$ nm) debida al cambio de detector PMT/InGaAs (sombreada en gris en la Fig.~\ref{fig:tauc}). Por debajo de ese artefacto persiste el régimen NIR asociado a transiciones de campo ligando del Fe$^{3+}$ y estados sub-bandgap de espinela; por encima, el análisis de Tauc directo ($n=2$) e indirecto ($n=1/2$) resuelve \textbf{dos bordes interbanda lineales} que corresponden a las dos fases identificadas por DRX: uno menor asignado a la espinela $\mathrm{MgFe}_2\mathrm{O}_4$ ($1.70$ eV) y otro dominante en $2.01$--$2.06$ eV perteneciente a la hematita mayoritaria $\alpha$-$\mathrm{Fe}_2\mathrm{O}_3$. La Tabla~\ref{tab:uvvis_tauc} concentra las ventanas de ajuste, coeficientes $R^2$ y brechas extrapoladas junto con los intervalos bibliográficos.
 
 \end{multicols}
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccl}
+\hline
+\textbf{Régimen / Fase} & \textbf{Modelo} & \textbf{Ventana (eV)} & \textbf{$R^2$} & \textbf{Resultado / $E_g$} & \textbf{Asignación / Literatura} \\
+\hline
+Visible ($400$--$700$ nm) & Reflectancia $R$ & --- & --- & $R \approx 6.5\%$ & Pigmento oscuro café-rojizo \\
+Meseta NIR ($1500$--$2500$ nm) & Reflectancia $R$ & --- & --- & $R \approx 0.37$ & Alta reflectancia infrarroja \\
+Cruce PMT/InGaAs ($695$--$800$ nm) & Artefacto & $1.55$--$1.78$ & --- & $R \approx 15\%$ (ruido) & Zona gris en Fig.~\ref{fig:tauc} \\
+NIR previo al ruido (A) & Sub-bandgap & $1.10$--$1.45$ & --- & $0.80$--$1.12$ eV & Fe$^{3+}$ (${}^{6}A_{1g}\!\rightarrow\!{}^{4}T_{1g}$) + espinela \\
+\hline
+$\mathrm{MgFe}_2\mathrm{O}_4$ (B) & Directa ($n=2$) & $1.78$--$2.00$ & $0.974$ & $1.70 \pm 0.03$ eV & Lit.: $\approx 1.6$--$1.9$ eV \\
+$\mathrm{MgFe}_2\mathrm{O}_4$ (B) & Indirecta ($n=1/2$) & $2.02$--$2.28$ ($y=0$) & $0.989$ & $1.70 \pm 0.02$ eV & Lit.: $\approx 1.6$--$1.9$ eV \\
+$\alpha$-$\mathrm{Fe}_2\mathrm{O}_3$ (B) & Directa ($n=2$) & $2.05$--$2.28$ & $0.993$ & $2.03\pm0.02$ / $2.06\pm0.02$ eV$^*$ & Dominante; lit.: $\approx 2.0$--$2.2$ eV \\
+$\alpha$-$\mathrm{Fe}_2\mathrm{O}_3$ (B) & Indirecta ($n=1/2$) & $1.78$--$2.00$ (base) & $0.997$ & $2.01 \pm 0.01$ eV & Dominante; lit.: $\approx 2.0$--$2.2$ eV \\
+\hline
+\end{tabular}
+\caption{Resumen cuantitativo de los regímenes de reflectancia difusa UV-Vis-NIR y brechas ópticas extrapoladas por Kubelka--Munk y Tauc ($^*y=0$ / intersección con línea base sub-borde).}
+\label{tab:uvvis_tauc}
+\end{table}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.72\textwidth]{figs/uvvis_spectrum.pdf}
@@ -409,7 +438,6 @@ Por lo tanto, el Raman confirma que domina la $\alpha\text{-Fe}_2\text{O}_3$ y d
 \begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
-\label{tab:raman}
 \begin{tabular}{cccccl}
 \hline
 Banda & Spectragryph & Fityk & FWHM Fityk & RRUFF Hematita R060190 & Asignación \\
@@ -426,18 +454,18 @@ Banda & Spectragryph & Fityk & FWHM Fityk & RRUFF Hematita R060190 & Asignación
 \hline
 \end{tabular}
 \caption{Bandas Raman observadas en la muestra recalcinada ($785\,\mathrm{nm}$, $0.1\%$ ND): posiciones en Spectragryph (línea base corregida), posiciones y anchos de los componentes Voigt de Fityk, y picos de la hematita RRUFF R060190.}
+\label{tab:raman}
 \end{table}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textwidth]{figs/raman_spectragryph.pdf}
+    \includegraphics[width=0.76\textwidth]{figs/raman_spectragryph.pdf}
     \caption{Espectros Raman normalizados (Spectragryph, $100$--$1500\,\mathrm{cm}^{-1}$): muestra con línea base corregida, hematita RRUFF R060190 ($91.5\%$ de coincidencia) y magnesioferrita RRUFF R060869 ($11.3\%$), ambas a $785\,\mathrm{nm}$. Las bandas grises marcan las regiones donde la maghemita presenta bandas ($340$--$370$, $695$--$730$ y $1390$--$1440\,\mathrm{cm}^{-1}$)\cite{deFaria1997} y la muestra no tiene señal. Las líneas discontinuas ocres marcan los modos esperados de la $\mathrm{MgFe}_2\mathrm{O}_4$ sintética ($215$, $330$, $485$, $550$ y $\sim 660\,\mathrm{cm}^{-1}$).}
     \label{fig:raman_spectragryph}
-\end{figure}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.90\textwidth]{figs/raman_fityk.pdf}
+    \vspace{6pt}
+
+    \includegraphics[width=0.84\textwidth]{figs/raman_fityk.pdf}
     \caption{Deconvolución Voigt en Fityk 1.3.1: (a) región de primer orden ($115$--$760\,\mathrm{cm}^{-1}$, $R^2 = 0.9976$) con los datos, el ajuste total, siete componentes Voigt, el pedestal lorentziano ancho (línea gris discontinua) y los residuales; (b) banda de segundo orden en $1312.4\,\mathrm{cm}^{-1}$, con la zona de maghemita ($1390$--$1440\,\mathrm{cm}^{-1}$) sombreada.}
     \label{fig:raman_fityk}
 \end{figure}
@@ -459,30 +487,31 @@ Banda & Spectragryph & Fityk & FWHM Fityk & RRUFF Hematita R060190 & Asignación
     \item La espectroscopía Raman confirma que domina la $\alpha\text{-Fe}_2\text{O}_3$ y descarta la maghemita y la magnetita. Como la hematita es $\approx 95$--$96\%$ y su banda $E_u(\mathrm{LO})$ por desorden se solapa en $\sim 658\,\mathrm{cm}^{-1}$, el Raman no aísla la $\mathrm{MgFe}_2\mathrm{O}_4$.
 \end{itemize}
 
-
 \section{Degradación fotocatalítica de azul de metileno}
 \label{sec:methylene}
 El mecanismo de degradación fotocatalizada de impurezas de base orgánica es:\cite{shahid2013}
 \begin{itemize}
     \item los materiales semiconductores(como es el caso de nuestra ferrita) absorben la luz y, como resultado de esta fotoexcitación, se genera el par electrón-hueco en la superficie del fotocatalizador
+    
     \begin{equation}
 \mathrm{MgFe_2O_4} + h\nu \longrightarrow \mathrm{MgFe_2O_4}\left(e^{-}_{\mathrm{CB}} + h^{+}_{\mathrm{VB}}\right)
 \end{equation}
+
     \item El alto potencial de oxidación del hueco ( $h^{+}_{\mathrm{CB}}$) provoca la oxidación directa de la materia orgánica (por ejemplo, tinte) y se generan algunos intermedios reactivos
     \begin{align}
         h^{+}_{\mathrm{VB}} + \mathrm{dye} &\longrightarrow \mathrm{dye}^{\bullet+} \longrightarrow \text{oxidación del colorante} \label{eq:oxidacion-dye}
     \end{align}
     
-    \item Se generan radicales hidroxilo(una especie altamente reactiva) también puede generarse ya sea por descomposición de moléculas de agua o por reacción del ion hidroxilo ($OH^{-}$ ) con un hueco.
+    \item Se generan radicales hidroxilo (una especie altamente reactiva), ya sea por descomposición de moléculas de agua o por reacción del ion hidroxilo ($OH^{-}$ ) con un hueco.
     \begin{align}
     h^{+}_{\mathrm{VB}} + \mathrm{H_2O} &\longrightarrow \mathrm{H^{+}} + {}^{\bullet}\mathrm{OH} \label{eq:hueco-agua}\\
     h^{+}_{\mathrm{VB}} + \mathrm{OH^{-}} &\longrightarrow {}^{\bullet}\mathrm{OH} \label{eq:hueco-oh}
 \end{align}
-Los radicales hidroxilo son oxidantes altamente no específicos con un potencial de oxidación ( E 0  = +3,06 V). Como resultado de la reacción de los radicales hidroxilo con impurezas orgánicas, se produce la mineralización parcial o completa de los compuestos orgánicos. Además, los aniones superóxido también se generan por la reducción del oxígeno molecular, lo que puede ocurrir debido a la presencia de electrones en la banda de conducción en la superficie del fotocatalizador.
+Los radicales hidroxilo son oxidantes altamente no específicos con un potencial de oxidación ($E_0  = +3,06 V$). Como resultado de la reacción de los radicales hidroxilo con impurezas orgánicas, se produce la mineralización parcial o completa de los compuestos orgánicos. Además, los aniones superóxido también se generan por la reducción del oxígeno molecular, lo que puede ocurrir debido a la presencia de electrones en la banda de conducción en la superficie del fotocatalizador.
 \begin{align}    
 e^{-}_{\mathrm{CB}} + \mathrm{O_2} &\longrightarrow {}^{\bullet}\mathrm{O_2^{-}} \label{eq:superoxido}
 \end{align}
-    La presencia de captadores de base orgánica provoca la formación de peróxidos orgánicos o peróxido de hidrógeno con la ayuda de aniones radicales peróxido.Los electrones de la banda de conducción también son responsables de la producción de radicales hidroxilo, especies que han sido identificadas como la principal causa de degradación de compuestos orgánicos.
+    La presencia de captadores de base orgánica provoca la formación de peróxidos orgánicos o peróxido de hidrógeno con la ayuda de aniones radicales peróxido. Los electrones de la banda de conducción también son responsables de la producción de radicales hidroxilo, especies que han sido identificadas como la principal causa de degradación de compuestos orgánicos.
     \begin{align}
 {}^{\bullet}\mathrm{O_2^{-}} + \mathrm{dye} &\longrightarrow \mathrm{dye} + \mathrm{OO}^{\bullet} \label{eq:superoxido-dye}\\
 {}^{\bullet}\mathrm{O_2^{-}} + \mathrm{HO_2}^{\bullet} + \mathrm{H^{+}} &\longrightarrow \mathrm{H_2O_2} + \mathrm{O_2} \label{eq:peroxido}
@@ -491,7 +520,8 @@ e^{-}_{\mathrm{CB}} + \mathrm{O_2} &\longrightarrow {}^{\bullet}\mathrm{O_2^{-}}
 \end{itemize}
 
 
-Para evaluar la respuesta fotocatalítica del polvo bifásico en el rango visible ($E_g \approx 1.70$--$2.06\,\mathrm{eV}$)\cite{khaliqDualionEngineeredSpinel2026,agustinaSynthesisCharacterizationZnO2023,thakurManganeseFerriteBased2026}, se realizó un ensayo de decoloración de azul de metileno (AM) durante $96\,\mathrm{h}$ (23 al 27 de noviembre) comparando por duplicado vasos con catalizador suspendido ($\mathrm{H1}$, $\mathrm{H2}$) frente a controles sin catalizador ($\mathrm{C1}$, $\mathrm{C2}$) bajo iluminación ambiente/solar. La evolución óptica se cuantificó en \texttt{methylene\_colorimetry.ipynb} sobre 11 fotografías laterales validadas mediante regiones de interés en cada líquido y su referencia adyacente de papel blanco, aplicando linealización sRGB, absorbancia efectiva tipo Beer--Lambert en el canal rojo ($A_R$), corrección de balance de masa por evaporación ($100\,\mathrm{mL} \to 80$--$82\,\mathrm{mL}$) y diferencia perceptual CIELAB $\Delta E_{2000}$ (Figs.~\ref{fig:methylene_summary} y \ref{fig:methylene_series}).
+Para evaluar la respuesta fotocatalítica del polvo bifásico en el rango visible ($E_g \approx 1.70$--$2.06\,\mathrm{eV}$)\cite{khaliqDualionEngineeredSpinel2026,agustinaSynthesisCharacterizationZnO2023,thakurManganeseFerriteBased2026}, se realizó un ensayo de decoloración de azul de metileno (AM) durante $96\,\mathrm{h}$ (23 al 27 de noviembre) comparando por duplicado vasos con catalizador suspendido ($\mathrm{H1}$, $\mathrm{H2}$) frente a controles sin catalizador ($\mathrm{C1}$, $\mathrm{C2}$) bajo iluminación ambiente/solar. La evolución óptica se cuantificó sobre 11 fotografías laterales validadas mediante regiones de interés en cada líquido y su referencia adyacente de papel blanco, aplicando linealización sRGB, absorbancia efectiva tipo Beer--Lambert en el canal rojo ($A_R$), corrección de balance de masa por evaporación ($100\,\mathrm{mL} \to 80$--$82\,\mathrm{mL}$) y diferencia perceptual CIELAB $\Delta E_{2000}$ (Figs.~\ref{fig:methylene_summary} y \ref{fig:methylene_series}).
+\\
 
 Los controles puros permanecieron estables a lo largo de los cuatro días ($A_R = 3.22 \pm 0.18$ en el Día 1 y $3.08 \pm 0.02$ en el Día 4), descartando fotólisis espontánea apreciable. En contraste, las soluciones con catalizador mostraron una progresiva decoloración visual y espectral:
 \begin{itemize}
@@ -503,25 +533,17 @@ Este comportamiento confirma que la heterounión/mezcla $\alpha\text{-Fe}_2\text
 \end{multicols}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.84\textwidth]{figs/methylene_summary_plot.jpg}
-    \caption{Evaluación colorimétrica de la degradación de azul de metileno: (A) colocación de regiones de interés (ROIs) en líquido y papel blanco local para el Día 1 y Día 4 en luz difusa; (B) absorbancia efectiva en rojo $A_R$ entre controles y catalizador; (C) porcentaje de degradación aparente (por concentración y corregida por volumen) junto con $\Delta E_{2000}$; (D) estabilidad de los controles $\mathrm{C1}$ y $\mathrm{C2}$ pese a la evaporación.}
+    \includegraphics[width=0.88\textwidth,trim=0 805pt 0 0,clip]{figs/methylene_summary_plot.jpg}
+    \caption{Registro fotográfico del ensayo de decoloración de azul de metileno y colocación de regiones de interés sobre cada disolución y su referencia adyacente de papel blanco (Día 1 frente a Día 4 bajo luz difusa).}
     \label{fig:methylene_summary}
-\end{figure}
 
-\begin{figure}[H]
-    \centering
+    \vspace{6pt}
+
     \includegraphics[width=0.86\textwidth]{figs/methylene_time_series.pdf}
     \caption{Evolución temporal continua durante $96\,\mathrm{h}$: (A) trayectoria de $A_R(t)$ distinguiendo luz difusa y sol directo; (B) progresión de degradación aparente en rojo/verde y $\Delta E_{2000}$; (C) estabilidad de los controles frente a la reducción de volumen de $100$ a $82\,\mathrm{mL}$.}
     \label{fig:methylene_series}
 \end{figure}
 \begin{multicols}{2}
-
-Próximos pasos:
-\begin{itemize}
-    \item Repetir la síntesis controlando mejor el pH y la temperatura de calcinación para aumentar la fracción de espinela (objetivo: espinela mayoritaria).
-    \item Cuantificar el Mg por una técnica sensible (ICP) para cerrar el balance másico.
-    \item Refinar con HighScore Plus añadiendo orientación preferida (March--Dollase) y parámetros de tamaño/deformación.
-\end{itemize}
 
 \section{Propiedades del material}
 \begin{itemize}
@@ -591,7 +613,6 @@ Próximos pasos:
     \label{fig:heterounion_bandas}
 \end{figure}
 \begin{multicols}{2}
-
 
 \bibliographystyle{ieeetr}
 \bibliography{refs.bib}

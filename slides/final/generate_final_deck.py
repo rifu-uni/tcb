@@ -1215,7 +1215,7 @@ def build_slide_05_raman_spectragryph(prs: Presentation, spectragryph_png: Path)
         prs,
         "NUEVO \u00b7 ESPECTROSCOP\u00cdA RAMAN 1/3",
         "Raman (785 nm): comparaci\u00f3n Spectragryph y referencias RRUFF",
-        notes="Espectro de ferrita-1 con l\u00ednea base Adaptive Baseline (Spectragryph) frente a hematita RRUFF R060190 (91.5 % de coincidencia) y magnesioferrita R060869. Se excluye la maghemita R140712 porque se midi\u00f3 a 600 mW, potencia que la convierte t\u00e9rmicamente en hematita (de Faria et al., 1997); en su lugar se sombrean las regiones donde la maghemita tiene bandas y la muestra no. Las l\u00edneas ocres discontinuas marcan los modos esperados de la MgFe2O4 sint\u00e9tica (215, 330, 485, 550 y ~660 cm-1); el hombro en 657.4 cm-1 coincide con la zona A1g pero tambi\u00e9n con Eu(LO) de la hematita desordenada, as\u00ed que no prueba por s\u00ed solo la espinela.",
+        notes="Espectro de la muestra con l\u00ednea base Adaptive Baseline (Spectragryph) frente a hematita RRUFF R060190 (91.5 % de coincidencia) y magnesioferrita R060869. Se excluye la maghemita R140712 porque se midi\u00f3 a 600 mW, potencia que la convierte t\u00e9rmicamente en hematita (de Faria et al., 1997); en su lugar se sombrean las regiones donde la maghemita tiene bandas y la muestra no. Las l\u00edneas ocres discontinuas marcan los modos esperados de la MgFe2O4 sint\u00e9tica (215, 330, 485, 550 y ~660 cm-1); el hombro en 657.4 cm-1 coincide con la zona A1g pero tambi\u00e9n con Eu(LO) de la hematita desordenada, as\u00ed que no prueba por s\u00ed solo la espinela.",
     )
     add_figure_card(
         slide,
