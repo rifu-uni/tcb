@@ -30,6 +30,7 @@ from pptx.util import Inches, Pt
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AVANCES_ASSETS = REPO_ROOT / "slides" / "avances" / "assets"
+SLIDE_ASSETS = REPO_ROOT / "slides" / "final" / "assets"
 ARTICLE_ASSETS = REPO_ROOT / "article" / "assets"
 ARTICLE_FIGS = REPO_ROOT / "article" / "figs"
 OUTPUT_PPTX = Path(__file__).resolve().parent / "Final_MgFe2O4.pptx"
@@ -639,6 +640,8 @@ def add_top_accent_card(
     body_lines: Sequence[str],
     badge_is_box: bool = False,
     body_size: float = 11.0,
+    icon_path: Path | None = None,
+    heading_size: float = 11.0,
 ) -> None:
     """Add a card with a top accent bar (used in step grids and pillars)."""
     if not body_lines:
@@ -663,7 +666,20 @@ def add_top_accent_card(
     inner_w = rect.width - 0.40
     header_y = rect.top + 0.20
 
-    if badge_is_box:
+    if icon_path is not None:
+        fit_picture_in_rect(slide, icon_path, Rect(pad_x, header_y - 0.03, 0.42, 0.42))
+        add_rich_text(
+            slide,
+            Rect(pad_x + 0.48, header_y + 0.02, inner_w - 0.48, 0.34),
+            heading,
+            font_name=THEME.font_body,
+            size_pt=heading_size,
+            color=THEME.text_dark,
+            bold=True,
+            valign=MSO_ANCHOR.MIDDLE,
+        )
+        line_y = header_y + 0.44
+    elif badge_is_box:
         add_rect_shape(slide, Rect(pad_x, header_y, 0.34, 0.34), fill_color=accent)
         add_rich_text(
             slide,
@@ -681,7 +697,7 @@ def add_top_accent_card(
             Rect(pad_x + 0.44, header_y + 0.04, inner_w - 0.44, 0.28),
             heading,
             font_name=THEME.font_body,
-            size_pt=11.0,
+            size_pt=heading_size,
             color=THEME.text_dark,
             bold=True,
         )
@@ -701,7 +717,7 @@ def add_top_accent_card(
             Rect(pad_x + 0.44, header_y + 0.04, inner_w - 0.44, 0.28),
             heading,
             font_name=THEME.font_body,
-            size_pt=11.0,
+            size_pt=heading_size,
             color=THEME.text_dark,
             bold=True,
         )
@@ -1585,147 +1601,149 @@ def build_slide_10_methylene_mechanism(prs: Presentation) -> None:
     )
 
 
-def build_slide_11_material_properties(prs: Presentation) -> None:
-    """11: Intrinsic properties of MgFe2O4 vs alpha-Fe2O3 (literature context + sample)."""
+def build_slide_11_material_properties(prs: Presentation, magnetic_diagram_png: Path) -> None:
+    """11: Intrinsic properties of MgFe2O4 vs alpha-Fe2O3 + magnetic regimes diagram."""
     slide = create_base_slide(
         prs,
         "NUEVO \u00b7 PROPIEDADES DEL MATERIAL",
         "Propiedades electr\u00f3nicas, diel\u00e9ctricas y magn\u00e9ticas de ambas fases",
-        notes="S\u00edntesis de la secci\u00f3n de propiedades del material en el art\u00edculo, distinguiendo los valores de literatura para fases puras frente a nuestra muestra.",
+        notes="S\u00edntesis de la secci\u00f3n de propiedades del material en el art\u00edculo, distinguiendo valores bibliogr\u00e1ficos de fases puras frente a nuestra muestra e integrando el diagrama comparativo de reg\u00edmenes magn\u00e9ticos.",
     )
 
-    add_rect_shape(slide, Rect(0.55, 1.40, 5.95, 5.56), THEME.card_white, THEME.border_tan, 0.75, rounded=True, corner_adj=0.02)
-    add_rect_shape(slide, Rect(0.55, 1.50, 0.08, 5.36), THEME.steel_blue)
-    add_rich_text(slide, Rect(0.82, 1.56, 5.45, 0.24), "FASE ESPINELA \u00b7 Fd-3m (N.\u00ba 227) \u00b7 MARCO BIBLIOGR\u00c1FICO", font_name=THEME.font_body, size_pt=9.5, color=THEME.steel_blue, bold=True)
+    # Top-left compact card: MgFe2O4
+    add_rect_shape(slide, Rect(0.55, 1.40, 5.95, 2.52), THEME.card_white, THEME.border_tan, 0.75, rounded=True, corner_adj=0.025)
+    add_rect_shape(slide, Rect(0.55, 1.50, 0.08, 2.32), THEME.steel_blue)
+    add_rich_text(slide, Rect(0.80, 1.52, 5.48, 0.22), "FASE ESPINELA \u00b7 Fd-3m \u00b7 MARCO BIBLIOGR\u00c1FICO", font_name=THEME.font_body, size_pt=9.0, color=THEME.steel_blue, bold=True)
     add_rich_text(
         slide,
-        Rect(0.82, 1.80, 5.45, 0.36),
+        Rect(0.80, 1.74, 5.48, 0.34),
         "Magnesioferrita (MgFe_{2}O_{4})",
         font_name=THEME.font_display,
-        size_pt=18.0,
+        size_pt=16.5,
         color=THEME.text_dark,
         bold=True,
     )
-
-    mg_blocks = [
-        ("ESTRUCTURA Y BANDA PROHIBIDA", "Espinela parcialmente inversa (\u03b4 \u2248 0.78\u20130.95); semiconductor tipo *n* con E_{g} \u2248 2.0 eV en literatura (1.70 eV aqu\u00ed) y alta estabilidad frente a fotocorrosi\u00f3n."),
-        ("PROPIEDADES DIEL\u00c9CTRICAS Y TRANSPORTE", "La ferrita blanda de mayor resistividad y menor p\u00e9rdida diel\u00e9ctrica: **\u03b5_{r} \u2248 9** y **tan \u03b4 \u2248 0.1** a ~7 MHz (literatura), gobernada por *hopping* electr\u00f3n\u2013hueco."),
-        ("MAGNETISMO EN NANOPART\u00cdCULAS PURAS", "Ferrimagn\u00e9tica blanda; en MgFe_{2}O_{4} puro se reporta **M_{s} = 43.35 emu/g** (separable con im\u00e1n externo) y transici\u00f3n magn\u00e9tica en **710 \u00b1 3 K** (Lee 1999)."),
+    mg_bullets = [
+        "\u2022 Espinela parcialmente inversa (\u03b4 \u2248 0.78\u20130.95); semiconductor tipo *n* (*E_{g}* \u2248 2.0 eV en literatura; **1.70 eV aqu\u00ed**).",
+        "\u2022 Alta resistividad y bajas p\u00e9rdidas diel\u00e9ctricas (**\u03b5_{r} \u2248 9**, **tan \u03b4 \u2248 0.1** a ~7 MHz por *hopping* *e^{-}/h^{+}*).",
+        "\u2022 Ferrimagn\u00e9tica blanda: **M_{s} = 43.35 emu/g** en MgFe_{2}O_{4} pura; transici\u00f3n **T_{C} \u2248 710 K**.",
     ]
-    cur_y = 2.28
-    for title_b, text_b in mg_blocks:
-        add_rect_shape(slide, Rect(0.82, cur_y, 5.45, 1.40), THEME.panel_sand, THEME.border_tan, 0.75, rounded=True, corner_adj=0.03)
-        add_textbox(
-            slide,
-            Rect(1.00, cur_y + 0.12, 5.10, 1.16),
-            [
-                parse_rich_runs(f"**{title_b}**", base_color=THEME.steel_blue, size_pt=10.0),
-                parse_rich_runs(text_b, base_color=THEME.text_dark, size_pt=11.0),
-            ],
-            space_after_pt=4.0,
-        )
-        cur_y += 1.54
+    add_textbox(
+        slide,
+        Rect(0.80, 2.14, 5.48, 1.66),
+        [parse_rich_runs(b, base_color=THEME.text_dark, size_pt=10.3) for b in mg_bullets],
+        default_size=10.3,
+        line_spacing=1.12,
+        space_after_pt=3.5,
+    )
 
-    add_rect_shape(slide, Rect(6.83, 1.40, 5.95, 5.56), THEME.card_white, THEME.border_tan, 0.75, rounded=True, corner_adj=0.02)
-    add_rect_shape(slide, Rect(6.83, 1.50, 0.08, 5.36), THEME.rust_red)
-    add_rich_text(slide, Rect(7.10, 1.56, 5.45, 0.24), "FASE MAYORITARIA \u00b7 R-3c (N.\u00ba 167)", font_name=THEME.font_body, size_pt=9.5, color=THEME.rust_red, bold=True)
+    # Top-right compact card: Hematite
+    add_rect_shape(slide, Rect(6.83, 1.40, 5.95, 2.52), THEME.card_white, THEME.border_tan, 0.75, rounded=True, corner_adj=0.025)
+    add_rect_shape(slide, Rect(6.83, 1.50, 0.08, 2.32), THEME.rust_red)
+    add_rich_text(slide, Rect(7.08, 1.52, 5.48, 0.22), "FASE MAYORITARIA \u00b7 R-3c (N.\u00ba 167)", font_name=THEME.font_body, size_pt=9.0, color=THEME.rust_red, bold=True)
     add_rich_text(
         slide,
-        Rect(7.10, 1.80, 5.45, 0.36),
+        Rect(7.08, 1.74, 5.48, 0.34),
         "Hematita (\u03b1-Fe_{2}O_{3})",
         font_name=THEME.font_display,
-        size_pt=18.0,
+        size_pt=16.5,
         color=THEME.text_dark,
         bold=True,
     )
-
-    hem_blocks = [
-        ("ESTABILIDAD Y CRISTALOGRAF\u00cdA", "Polimorfo termodin\u00e1micamente estable del Fe_{2}O_{3} (corind\u00f3n, R-3c); cristalitos reportados de ~33 nm (precipitaci\u00f3n) y ~21 nm (hidrotermal) vs. 18\u201329 nm aqu\u00ed."),
-        ("TRANSICIONES MAGN\u00c9TICAS (T_{M} Y T_{N})", "Aislante antiferromagn\u00e9tico bajo la temperatura de Morin (**T_{M} = 265 K**, espines \u2225 eje *c*); paramagn\u00e9tica por encima de la temperatura de N\u00e9el (**T_{N} = 961 K**)."),
-        ("FERROMAGNETISMO D\u00c9BIL Y PRESI\u00d3N", "Entre **265 y 961 K** presenta inclinaci\u00f3n (*canting*) en el plano basal con momento neto d\u00e9bil. Transici\u00f3n estructural a **45\u201350 GPa** (cae en 15\u201320 GPa al calentar)."),
+    hem_bullets = [
+        "\u2022 Polimorfo estable del Fe_{2}O_{3} (corind\u00f3n); cristalitos de ~21\u201333 nm en literatura vs. **18\u201329 nm aqu\u00ed**.",
+        "\u2022 Antiferromagn\u00e9tica bajo Morin (**T_{M} = 265 K**, espines \u2225 *c*); paramagn\u00e9tica sobre N\u00e9el (**T_{N} = 961 K**).",
+        "\u2022 Entre 265 y 961 K: ferromagnetismo d\u00e9bil por *canting* basal; transici\u00f3n a 45\u201350 GPa.",
     ]
-    cur_y = 2.28
-    for title_b, text_b in hem_blocks:
-        add_rect_shape(slide, Rect(7.10, cur_y, 5.45, 1.40), THEME.panel_sand, THEME.border_tan, 0.75, rounded=True, corner_adj=0.03)
-        add_textbox(
-            slide,
-            Rect(7.28, cur_y + 0.12, 5.10, 1.16),
-            [
-                parse_rich_runs(f"**{title_b}**", base_color=THEME.rust_red, size_pt=10.0),
-                parse_rich_runs(text_b, base_color=THEME.text_dark, size_pt=11.0),
-            ],
-            space_after_pt=4.0,
-        )
-        cur_y += 1.54
+    add_textbox(
+        slide,
+        Rect(7.08, 2.14, 5.48, 1.66),
+        [parse_rich_runs(b, base_color=THEME.text_dark, size_pt=10.3) for b in hem_bullets],
+        default_size=10.3,
+        line_spacing=1.12,
+        space_after_pt=3.5,
+    )
+
+    # Bottom wide visual card (Option 1 diagram)
+    add_rect_shape(slide, Rect(0.55, 4.10, 12.23, 2.86), THEME.card_white, THEME.border_tan, 0.75, rounded=True, corner_adj=0.02)
+    fit_picture_in_rect(slide, magnetic_diagram_png, Rect(0.68, 4.18, 11.97, 2.70))
 
 
-def build_slide_12_heterojunction_apps(prs: Presentation) -> None:
-    """12: Literature-grounded heterojunction synergy and applications."""
+def build_slide_12_heterojunction_apps(
+    prs: Presentation,
+    band_diagram_png: Path,
+    app_icons: dict[str, Path],
+) -> None:
+    """12: Literature-grounded heterojunction band alignment (Option 2) and icon cards (Option 3)."""
     slide = create_base_slide(
         prs,
         "NUEVO \u00b7 SINERGIA Y APLICACIONES",
         "Acoplamiento \u03b1-Fe_{2}O_{3} / MgFe_{2}O_{4}: potencial y aplicaciones",
-        notes="Basado en la discusi\u00f3n bibliogr\u00e1fica del art\u00edculo (Hou 2013, Wu 2014, Su 2014, Kassem 2020): el acoplamiento en heterouniones y las aplicaciones reportadas para MgFe2O4 y su combinaci\u00f3n con Fe2O3.",
+        notes="Basado en la discusi\u00f3n bibliogr\u00e1fica del art\u00edculo (Hou 2013, Wu 2014, Su 2014, Kassem 2020): el esquema cualitativo de bandas en interfase y las aplicaciones reportadas para MgFe2O4 y su combinaci\u00f3n con Fe2O3.",
     )
 
     add_left_accent_card(
         slide,
-        Rect(0.55, 1.40, 12.23, 1.46),
+        Rect(0.55, 1.40, 12.23, 1.24),
         THEME.ochre_gold,
         "POTENCIAL DE HETEROUNI\u00d3N (LITERATURA VS. SISTEMA SINTETIZADO)",
         [
-            "En literatura (Hou 2013), acoplar **Fe_{2}O_{3}** con **MgFe_{2}O_{4}** (*E_{g} \u2248 2.0 eV*) alinea los bordes de banda, mejora la separaci\u00f3n e^{-}/h^{+} y aporta resistencia a la fotocorrosi\u00f3n.",
-            "Nuestro polvo muestra las dos fases (95 % hematita / 5 % espinela, *E_{g} = 1.70* y *2.01\u20132.06 eV*) y actividad decolorante visible; confirmar la heterouni\u00f3n y la respuesta magn\u00e9tica requiere optimizar la fracci\u00f3n de espinela.",
+            "En literatura (Hou 2013), acoplar **Fe_{2}O_{3}** con **MgFe_{2}O_{4}** (*E_{g} \u2248 2.0 eV*) alinea los bordes de banda, mejora la separaci\u00f3n *e^{-}/h^{+}* y aporta estabilidad frente a fotocorrosi\u00f3n.",
+            "Nuestro polvo coexiste con ambas fases (95 % hematita / 5 % espinela, *E_{g} = 1.70* y *2.01\u20132.06 eV*) y muestra decoloraci\u00f3n visible; confirmar la heterouni\u00f3n y la respuesta magn\u00e9tica requiere enriquecer la espinela.",
         ],
-        body_size=10.5,
+        body_size=9.8,
     )
 
     apps = [
         (
             "A",
-            "FOTOCAT\u00c1LISIS Y FOTOCONVERSI\u00d3N",
+            "FOTOCAT\u00c1LISIS",
             THEME.rust_red,
+            app_icons["a"],
             [
-                "\u2022 Degradaci\u00f3n de contaminantes org\u00e1nicos bajo luz visible (observada aqu\u00ed sobre azul de metileno en 96 h).",
-                "\u2022 Divisi\u00f3n fotoelectroqu\u00edmica del agua y acoplamiento con semiconductores de banda ancha (ZnO, TiO_{2}).",
+                "\u2022 Degradaci\u00f3n org\u00e1nica visible (azul de metileno en 96 h).",
+                "\u2022 Acoplamiento con ZnO / TiO_{2} y divisi\u00f3n del agua.",
             ],
         ),
         (
             "B",
-            "ADSORCI\u00d3N Y SEPARACI\u00d3N MAGN\u00c9TICA",
+            "SEPARACI\u00d3N MAGN\u00c9TICA",
             THEME.steel_blue,
+            app_icons["b"],
             [
-                "\u2022 Cat\u00e1lisis heterog\u00e9nea y adsorci\u00f3n de contaminantes sobre superficies de ferrita y \u00f3xidos de hierro.",
-                "\u2022 En MgFe_{2}O_{4} puro (*M_{s} = 43.35 emu/g*), recuperaci\u00f3n mediante campo magn\u00e9tico externo para ciclos de re\u00faso.",
+                "\u2022 Cat\u00e1lisis heterog\u00e9nea y adsorci\u00f3n superficial.",
+                "\u2022 Recuperaci\u00f3n con im\u00e1n (M_{s} = 43.35 emu/g en fase pura).",
             ],
         ),
         (
             "C",
-            "ALTA FRECUENCIA Y ESPINTR\u00d3NICA",
+            "ALTA FRECUENCIA",
             THEME.ochre_gold,
+            app_icons["c"],
             [
-                "\u2022 Transformadores y almacenamiento magn\u00e9tico de baja disipaci\u00f3n (\u03b5_{r} \u2248 9, tan \u03b4 \u2248 0.1 a ~7 MHz en literatura).",
-                "\u2022 Alta temperatura de transici\u00f3n magn\u00e9tica (reportada hasta 710 K), de inter\u00e9s en espintr\u00f3nica.",
+                "\u2022 Transformadores y n\u00facleos (\u03b5_{r} \u2248 9, tan \u03b4 \u2248 0.1 a ~7 MHz).",
+                "\u2022 Alta T_{C} \u2248 710 K, de inter\u00e9s en espintr\u00f3nica.",
             ],
         ),
         (
             "D",
-            "BATER\u00cdAS DE ION LITIO Y SENSORES",
+            "BATER\u00cdAS Y SENSORES",
             THEME.steel_blue,
+            app_icons["d"],
             [
-                "\u2022 Alta sensibilidad y buena estabilidad qu\u00edmica para sensores de especies qu\u00edmicas.",
-                "\u2022 Material candidato para bater\u00edas de ion litio gracias a la estructura espinela de MgFe_{2}O_{4}.",
+                "\u2022 Sensores qu\u00edmicos estables con respuesta r\u00e1pida.",
+                "\u2022 Material candidato para bater\u00edas de ion litio.",
             ],
         ),
     ]
 
-    col_w = 5.95
-    row_h = 1.90
-    gap_x = 0.33
+    col_w = 3.50
+    row_h = 1.97
+    gap_x = 0.22
     gap_y = 0.20
-    start_y = 3.04
+    start_y = 2.82
 
-    for idx, (letter, heading, accent, lines) in enumerate(apps):
+    for idx, (letter, heading, accent, icon_path, lines) in enumerate(apps):
         col = idx % 2
         row = idx // 2
         rx = 0.55 + col * (col_w + gap_x)
@@ -1737,9 +1755,14 @@ def build_slide_12_heterojunction_apps(prs: Presentation) -> None:
             letter,
             heading,
             lines,
-            badge_is_box=True,
-            body_size=10.5,
+            icon_path=icon_path,
+            heading_size=9.8,
+            body_size=9.5,
         )
+
+    # Right band alignment diagram card (Option 2)
+    add_rect_shape(slide, Rect(8.05, 2.82, 4.73, 4.14), THEME.card_white, THEME.border_tan, 0.75, rounded=True, corner_adj=0.025)
+    fit_picture_in_rect(slide, band_diagram_png, Rect(8.17, 2.92, 4.49, 3.94))
 
 
 def build_slide_13_conclusions(prs: Presentation) -> None:
@@ -1806,6 +1829,12 @@ def build_slide_13_conclusions(prs: Presentation) -> None:
 
 def build_deck() -> Path:
     """Validate sources, derive runtime crops/renders in a temp dir, and save PPTX."""
+    app_icons = {
+        "a": SLIDE_ASSETS / "icon_a_photocatalysis.png",
+        "b": SLIDE_ASSETS / "icon_b_magnetic.png",
+        "c": SLIDE_ASSETS / "icon_c_highfreq.png",
+        "d": SLIDE_ASSETS / "icon_d_battery.png",
+    }
     validate_required_assets(
         [
             AVANCES_ASSETS / "crystalStructure_nobg.png",
@@ -1818,6 +1847,9 @@ def build_deck() -> Path:
             ARTICLE_FIGS / "raman_fityk.pdf",
             ARTICLE_FIGS / "methylene_summary_plot.jpg",
             ARTICLE_FIGS / "methylene_time_series.pdf",
+            ARTICLE_FIGS / "material_magnetic_regimes.pdf",
+            ARTICLE_FIGS / "heterojunction_band_alignment.pdf",
+            *app_icons.values(),
         ]
     )
 
@@ -1827,6 +1859,8 @@ def build_deck() -> Path:
         raman_spectragryph_png = render_pdf_to_png(ARTICLE_FIGS / "raman_spectragryph.pdf", tmp_dir, "raman_spectragryph")
         raman_fityk_png = render_pdf_to_png(ARTICLE_FIGS / "raman_fityk.pdf", tmp_dir, "raman_fityk")
         timeseries_png = render_pdf_to_png(ARTICLE_FIGS / "methylene_time_series.pdf", tmp_dir, "methylene_time_series")
+        magnetic_diagram_png = render_pdf_to_png(ARTICLE_FIGS / "material_magnetic_regimes.pdf", tmp_dir, "material_magnetic_regimes")
+        band_diagram_png = render_pdf_to_png(ARTICLE_FIGS / "heterojunction_band_alignment.pdf", tmp_dir, "heterojunction_band_alignment")
         panel_a_png = crop_methylene_panel_a(ARTICLE_FIGS / "methylene_summary_plot.jpg", tmp_dir)
         vesta_cropped = crop_transparent_margins(AVANCES_ASSETS / "crystalStructure_nobg.png", tmp_dir, "vesta_cropped.png")
 
@@ -1857,8 +1891,8 @@ def build_deck() -> Path:
         build_slide_10_methylene_mechanism(prs)
 
         # Material Properties & Synthesis of Findings (Slides 11-13)
-        build_slide_11_material_properties(prs)
-        build_slide_12_heterojunction_apps(prs)
+        build_slide_11_material_properties(prs, magnetic_diagram_png)
+        build_slide_12_heterojunction_apps(prs, band_diagram_png, app_icons)
         build_slide_13_conclusions(prs)
 
         OUTPUT_PPTX.parent.mkdir(parents=True, exist_ok=True)

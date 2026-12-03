@@ -135,7 +135,8 @@ Si el profesor señala la curva superior (`Magnesioferrita R060869`) y pregunta 
 
 > **Regla de oro en Láminas 11–12:** Separa siempre **lo reportado en literatura para fases puras** de **lo medido en nuestra muestra**. Medimos estructura (DRX), morfología/composición (SEM-EDS), brechas ópticas (UV-Vis), Raman y decoloración de MB. **No** medimos magnetización ($M_s$, VSM) ni propiedades dieléctricas ($\varepsilon_r$, $\tan\delta$).
 
-### Lámina 11: Conceptos físicos clave
+### Lámina 11: Conceptos físicos clave *(apóyate en el diagrama inferior)*
+- *En pantalla (panel inferior):* línea de regímenes magnéticos frente a $T_{\text{amb}} \approx 298\text{ K}$ y esquema de espines ($A$ vs. $B$ e inclinación basal).
 
 #### Magnesioferrita ($\text{MgFe}_2\text{O}_4$, espinela cúbica $Fd\bar{3}m$)
 - **Espinela parcialmente inversa ($\delta \approx 0.78\text{--}0.95$):** Fórmula $(\text{Mg}_{1-\delta}\text{Fe}_\delta)_A[\text{Mg}_\delta\text{Fe}_{2-\delta}]_B\text{O}_4$. En una espinela normal ($\delta = 0$), $\text{Mg}^{2+}$ ocupa los sitios tetraédricos ($A$); al invertirse ($\delta \to 1$), $\text{Mg}^{2+}$ pasa a los sitios octaédricos ($B$) y $\text{Fe}^{3+}$ se reparte entre $A$ y $B$. Como los espines de $A$ y $B$ se acoplan antiparalelos pero $\text{Mg}^{2+}$ no es magnético ($0\,\mu_B$), queda un momento neto $\Rightarrow$ **ferrimagnetismo blando** ($M_s = 43.35\text{ emu/g}$ en $\text{MgFe}_2\text{O}_4$ pura, recuperable con imán; temperatura crítica $T_c \approx 710\text{ K}$).
@@ -147,7 +148,8 @@ Si el profesor señala la curva superior (`Magnesioferrita R060869`) y pregunta 
 - **Inclinación de espines (*canting*) / Ferromagnetismo débil ($265\text{ K} < T < 961\text{ K}$):** A temperatura ambiente, los espines giran al plano basal y se inclinan un ángulo diminuto (*spin canting*), generando un momento magnético neto muy débil.
 - **Temperatura de Néel ($T_N = 961\text{ K}$):** Por encima de $961\text{ K}$, la agitación térmica rompe el orden magnético y pasa a **paramagnética**.
 
-### Lámina 12: ¿Por qué acoplar $\alpha\text{-Fe}_2\text{O}_3$ con $\text{MgFe}_2\text{O}_4$?
+### Lámina 12: ¿Por qué acoplar $\alpha\text{-Fe}_2\text{O}_3$ con $\text{MgFe}_2\text{O}_4$? *(esquema de bandas a la derecha)*
+- *En pantalla (derecha):* separación esquemática $e^-/h^+$ hacia bandas opuestas (Hou et al., 2013) junto con los $E_g$ medidos aquí ($1.70$ y $2.01\text{--}2.06\text{ eV}$), aclarando que es una referencia cualitativa sin potenciales electroquímicos medidos en la muestra.
 - **Heterounión semiconductora:** Cuando dos semiconductores con bordes de banda escalonados ($\alpha\text{-Fe}_2\text{O}_3$ y $\text{MgFe}_2\text{O}_4$) comparten interfase, electrones y huecos fotogenerados migran hacia fases opuestas, reduciendo la recombinación y aumentando la estabilidad frente a fotocorrosión (Hou et al., 2013).
 - **Alcance honesto:** Nuestro polvo ya coexiste con ambos bordes ópticos ($1.70$ y $2.01\text{--}2.06\text{ eV}$) y muestra decoloración visible, **pero** con solo $4\text{--}5\%$ de espinela todavía no podemos demostrar separación interfacial ni recuperación magnética sin optimizar la síntesis (Lámina 13).
 
