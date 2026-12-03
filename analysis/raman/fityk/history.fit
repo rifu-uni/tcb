@@ -1,0 +1,18 @@
+@0 < 'C:\Users\rifusaki\Desktop\tcb\analysis\raman\spectragryph\ferrita-1 (baseline corrected).csv'
+F += Voigt(height=~0.1109, center=~157, area=~5.8777, hwhm=~26.5)
+F += Voigt(height=~0.5898, center=~223.2, area=~11.2062, hwhm=~9.5)
+F += Voigt(height=~0.9789, center=~291.4, area=~25.84296, hwhm=~13.2)
+F += Voigt(height=~0.4595, center=~406.8, area=~10.3847, hwhm=~11.3)
+F += Voigt(height=~0.0792, center=~493.8, area=~2.09088, hwhm=~13.2)
+F += Voigt(height=~0.206, center=~609.2, area=~4.6556, hwhm=~11.3)
+F += Voigt(height=~0.0845, center=~656.5, area=~4.1574, hwhm=~24.6)
+F += Voigt(height=~0.0387, center=~1314.9, area=~2.6316, hwhm=~34)
+with fit_replot=1 fit 
+info state > 'C:\Users\rifusaki\Desktop\tcb\analysis\raman\fityk\fityk.fit'
+fit undo
+with fit_replot=1 , max_wssr_evaluations=999999 fit 
+fit undo
+F += Lorentzian(height=~0.125, center=~240.3, area=~3.775, hwhm=~15.1)
+with fit_replot=1 fit 
+info state > 'C:\Users\rifusaki\Desktop\tcb\analysis\raman\fityk\fityk.fit'
+
