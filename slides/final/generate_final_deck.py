@@ -2,7 +2,7 @@
 
 Replicates the editorial art direction of slides/avances/Avances_MgFe2O4.pptx
 while focusing on the final findings (Methylene Blue photocatalysis, material
-properties, heterojunction synergy) and keeping Raman slides as placeholders.
+properties, heterojunction synergy) and the Raman block (Spectragryph + Fityk).
 All derived figures and photo crops are generated at runtime into a temporary
 directory so the script is self-contained and reproducible.
 """
@@ -1158,88 +1158,177 @@ def build_slide_04_uvvis_recap(prs: Presentation, uvvis_tauc_png: Path) -> None:
     )
 
 
-def build_raman_placeholder(
-    prs: Presentation,
-    title: str,
-    slot_label: str,
-    planned_fig: str,
-    planned_points: Sequence[str],
-    placeholder_idx: int,
+def add_figure_card(
+    slide,
+    card: Rect,
+    figure_png: Path,
+    caption: str,
+    caption_h: float = 0.52,
 ) -> None:
-    """Build a consistent, intentional placeholder slide for the Raman block."""
-    slide = create_base_slide(
-        prs,
-        f"NUEVO \u00b7 ESPECTROSCOP\u00cdA RAMAN [PLACEHOLDER {placeholder_idx}/3]",
-        title,
-        notes=f"Diapositiva placeholder ({placeholder_idx}/3) para la secci\u00f3n de espectroscop\u00eda Raman ({slot_label}). Figura prevista: {planned_fig}.",
-    )
-
+    """White card holding an inscribed figure and an italic caption strip at the bottom."""
     add_rect_shape(
         slide,
-        Rect(0.55, 1.40, 12.23, 0.56),
-        fill_color=THEME.panel_sand,
-        line_color=THEME.ochre_gold,
-        line_pt=1.0,
+        card,
+        fill_color=THEME.card_white,
+        line_color=THEME.border_tan,
+        line_pt=0.75,
         rounded=True,
-        corner_adj=0.03,
-        dashed=True,
+        corner_adj=0.02,
+    )
+    fit_picture_in_rect(
+        slide,
+        figure_png,
+        Rect(card.left + 0.15, card.top + 0.10, card.width - 0.30, card.height - caption_h - 0.20),
     )
     add_rich_text(
         slide,
-        Rect(0.78, 1.48, 11.80, 0.40),
-        f"**ESPACIO RESERVADO (PLACEHOLDER \u00b7 {slot_label})** \u2014 Diapositiva reservada para la secci\u00f3n de espectroscop\u00eda Raman",
+        Rect(card.left + 0.25, card.top + card.height - caption_h - 0.02, card.width - 0.50, caption_h),
+        caption,
         font_name=THEME.font_body,
-        size_pt=11.0,
-        color=THEME.ochre_gold,
-        valign=MSO_ANCHOR.MIDDLE,
-    )
-
-    add_rect_shape(
-        slide,
-        Rect(0.55, 2.14, 7.65, 4.80),
-        fill_color=THEME.card_white,
-        line_color=THEME.border_tan,
-        line_pt=1.5,
-        rounded=True,
-        corner_adj=0.02,
-        dashed=True,
-    )
-    add_textbox(
-        slide,
-        Rect(0.95, 3.80, 6.85, 1.40),
-        [
-            [
-                RunSpec(
-                    "[ ESPACIO PARA GR\u00c1FICA RAMAN ]",
-                    bold=True,
-                    color=THEME.steel_blue,
-                    size_pt=16.0,
-                    font_name=THEME.font_display,
-                )
-            ],
-            [
-                RunSpec(
-                    f"Recurso previsto: {planned_fig}",
-                    italic=True,
-                    color=THEME.text_muted,
-                    size_pt=12.0,
-                )
-            ],
-        ],
+        size_pt=10.0,
+        color=THEME.text_muted,
+        italic=True,
         align=PP_ALIGN.CENTER,
         valign=MSO_ANCHOR.MIDDLE,
-        space_after_pt=8.0,
     )
 
+
+def build_slide_05_raman_spectragryph(prs: Presentation, spectragryph_png: Path) -> None:
+    """05: Spectragryph spectra against RRUFF references (stacked, with absent-maghemite zones)."""
+    slide = create_base_slide(
+        prs,
+        "NUEVO \u00b7 ESPECTROSCOP\u00cdA RAMAN 1/3",
+        "Raman (785 nm): comparaci\u00f3n Spectragryph y referencias RRUFF",
+        notes="Espectro de ferrita-1 con l\u00ednea base Adaptive Baseline (Spectragryph) frente a hematita RRUFF R060190 (91.5 % de coincidencia) y magnesioferrita R060869. Se excluye la maghemita R140712 porque se midi\u00f3 a 600 mW, potencia que la convierte t\u00e9rmicamente en hematita (de Faria et al., 1997); en su lugar se sombrean las regiones donde la maghemita tiene bandas y la muestra no. Las l\u00edneas ocres discontinuas marcan los modos esperados de la MgFe2O4 sint\u00e9tica (215, 330, 485, 550 y ~660 cm-1); el hombro en 657.4 cm-1 coincide con la zona A1g pero tambi\u00e9n con Eu(LO) de la hematita desordenada, as\u00ed que no prueba por s\u00ed solo la espinela.",
+    )
+    add_figure_card(
+        slide,
+        Rect(0.55, 1.40, 7.95, 5.56),
+        spectragryph_png,
+        "Bandas grises: maghemita ausente en la muestra. L\u00edneas ocres discontinuas: modos esperados de MgFe2O4 sint\u00e9tica "
+        "(215, 330, 485, 550 y ~660 cm^{-1}); A1g sobre el hombro en 657.4 cm^{-1}, ausente en la hematita de referencia "
+        "(se solapa con Eu(LO) de hematita desordenada).",
+        caption_h=0.82,
+    )
     add_left_accent_card(
         slide,
-        Rect(8.40, 2.14, 4.38, 4.80),
+        Rect(8.70, 1.40, 4.08, 5.56),
         THEME.steel_blue,
-        "CONTENIDO PLANIFICADO",
-        planned_points,
-        kpi_title=slot_label,
+        "ADQUISICI\u00d3N Y COINCIDENCIA",
+        [
+            "**Adquisici\u00f3n:** 785 nm, filtro ND 0.1 %, objetivo 50\u00d7, 120 s. L\u00ednea base *Adaptive Baseline* en Spectragryph.",
+            "**RRUFF R060190:** 91.5 % de coincidencia con hematita. Magnesioferrita R060869: 11.3 % (fase \u00fanica).",
+            "**Sin maghemita:** no hay bandas en ~340\u2013370, ~695\u2013730 ni ~1390\u20131440 cm^{-1} (de Faria *et al.*, 1997).",
+            "**R140712 excluida:** se midi\u00f3 a 600 mW y esa potencia convierte la maghemita en hematita desplazada. Aqu\u00ed se evit\u00f3 con el filtro de 0.1 %.",
+        ],
+        kpi_title="91.5 % \u00b7 hematita R060190",
+        body_size=12.0,
+    )
+
+
+def build_slide_06_raman_fityk(prs: Presentation, fityk_png: Path) -> None:
+    """06: Fityk Voigt deconvolution (first order and 1312 cm^-1 overtone)."""
+    slide = create_base_slide(
+        prs,
+        "NUEVO \u00b7 ESPECTROSCOP\u00cdA RAMAN 2/3",
+        "Deconvoluci\u00f3n Voigt en Fityk (120\u2013750 y 1312 cm\u207b\u00b9)",
+        notes="Deconvoluci\u00f3n con Fityk 1.3.1 (Levenberg-Marquardt): ocho componentes Voigt y un pedestal lorentziano ancho. R2 = 0.9976 en 120-750 cm-1 y 0.9970 en todo el intervalo. Los corrimientos de -1.7 a -3.2 cm-1 frente a R060190 son coherentes con cristalitos de ~29 nm.",
+    )
+    add_figure_card(
+        slide,
+        Rect(0.55, 1.40, 8.15, 5.56),
+        fityk_png,
+        "(a) Datos, ajuste total, componentes Voigt y residuales. (b) Banda de segundo orden; zona gris: regi\u00f3n de maghemita (1390\u20131440 cm^{-1}).",
+        caption_h=0.72,
+    )
+    add_left_accent_card(
+        slide,
+        Rect(8.90, 1.40, 3.88, 5.56),
+        THEME.rust_red,
+        "AJUSTE FITYK 1.3.1",
+        [
+            "**Levenberg\u2013Marquardt:** 8 componentes Voigt + pedestal lorentziano; R^{2} = 0.9970 en todo el intervalo.",
+            "**Corrimiento al rojo:** \u22121.7 a \u22123.2 cm^{-1} frente a R060190, coherente con cristalitos de ~29 nm.",
+            "**Banda ancha 658.3 cm^{-1}** (FWHM 40.4): E_{u}(LO) por desorden, con posible espinela menor.",
+            "**1312.4 cm^{-1}** (FWHM 71.9): sobretono 2E_{u}(LO) / dos magnones de la hematita.",
+            "El pedestal gris (discontinuo) absorbe el ala de baja frecuencia y el hombro E_{g}(1) (~244 cm^{-1}).",
+        ],
+        kpi_title="R^{2} = 0.9976 (120\u2013750 cm^{-1})",
         body_size=11.5,
     )
+
+
+RAMAN_BAND_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    ("158.43", "159.27", "\u2014", "Borde del filtro (785 nm)"),
+    ("223.48", "222.72", "225.56", "Hematita A_{1g}(1)"),
+    ("290.61", "290.42", "292.08", "Hematita E_{g}(2) + E_{g}(3)"),
+    ("407.58", "407.47", "409.97", "Hematita E_{g}(4)"),
+    ("491.78", "492.80", "496.02", "Hematita A_{1g}(2)"),
+    ("608.75", "608.18", "610.01", "Hematita E_{g}(5)"),
+    ("657.36", "658.28", "\u2014", "E_{u}(LO) por desorden + posible espinela A_{1g}"),
+    ("1322.00", "1312.44", "\u2014", "Hematita 2E_{u}(LO) / dos magnones"),
+)
+
+
+def build_slide_07_raman_assignment(prs: Presentation) -> None:
+    """07: Native band table and the honest MgFe2O4 vs maghemite diagnosis."""
+    slide = create_base_slide(
+        prs,
+        "NUEVO \u00b7 ESPECTROSCOP\u00cdA RAMAN 3/3",
+        "Asignaci\u00f3n de bandas y diagn\u00f3stico MgFe\u2082O\u2084 vs. maghemita",
+        notes="Ocho bandas observadas (Spectragryph, Fityk y RRUFF R060190). El Raman confirma que domina la hematita y descarta maghemita y magnetita, pero no aisla la MgFe2O4 porque la hematita es ~95-96 % en peso y su banda Eu(LO) por desorden se solapa en ~658 cm-1. La espinela se confirma con DRX (persiste a 600 C), EDS (Mg presente) y la ausencia de gamma-Fe2O3 en Raman.",
+    )
+    add_styled_table(
+        slide,
+        Rect(0.55, 1.45, 7.90, 4.50),
+        ["Spectragryph (cm^{-1})", "Fityk (cm^{-1})", "RRUFF R060190 (cm^{-1})", "Asignaci\u00f3n"],
+        RAMAN_BAND_ROWS,
+        col_widths=[1.50, 1.20, 1.60, 3.60],
+        font_size=10.5,
+    )
+    add_rich_text(
+        slide,
+        Rect(0.55, 6.10, 7.90, 0.80),
+        "Las cinco bandas de hematita quedan 1.7\u20133.2 cm^{-1} por debajo de R060190 en Fityk (1.3\u20134.2 cm^{-1} en Spectragryph). "
+        "La banda en 1322.0 (Spectragryph) y 1312.4 cm^{-1} (Fityk) cae fuera del intervalo de la referencia (183\u20131268 cm^{-1}).",
+        font_name=THEME.font_body,
+        size_pt=10.0,
+        color=THEME.text_muted,
+        italic=True,
+    )
+
+    cards = (
+        (
+            THEME.steel_blue,
+            "EL RAMAN DESCARTA",
+            "Sin \u03b3-Fe_{2}O_{3} ni Fe_{3}O_{4}",
+            "Sin bandas en ~350, ~710\u2013720 ni ~1400 cm^{-1} (maghemita) y sin pico agudo en 668\u2013670 cm^{-1} (magnetita).",
+        ),
+        (
+            THEME.rust_red,
+            "EL RAMAN CONFIRMA",
+            "Domina \u03b1-Fe_{2}O_{3} (91.5 %)",
+            "Cinco bandas de hematita. La banda ancha de 658 cm^{-1} se solapa con E_{u}(LO), por lo que el Raman solo no a\u00edsla la MgFe_{2}O_{4}.",
+        ),
+        (
+            THEME.ochre_gold,
+            "IDENTIDAD DE LA ESPINELA",
+            "Evidencia conjunta \u21d2 MgFe_{2}O_{4}",
+            "DRX: la espinela persiste a 600 \u00b0C, sobre la conversi\u00f3n \u03b3\u2192\u03b1. EDS: hay Mg. Raman: no hay \u03b3-Fe_{2}O_{3}.",
+        ),
+    )
+    card_h = 1.80
+    gap = (5.56 - 3 * card_h) / 2.0
+    for idx, (accent, eyebrow, kpi, body) in enumerate(cards):
+        add_left_accent_card(
+            slide,
+            Rect(8.65, 1.40 + idx * (card_h + gap), 4.13, card_h),
+            accent,
+            eyebrow,
+            [body],
+            kpi_title=kpi,
+            body_size=11.5,
+        )
 
 
 def build_slide_08_methylene_setup(prs: Presentation, panel_a_path: Path) -> None:
@@ -1669,7 +1758,7 @@ def build_slide_13_conclusions(prs: Presentation) -> None:
 
     conclusions = [
         ("01", "**Mezcla bif\u00e1sica policristalina.** Co-precipitaci\u00f3n produce ~95\u201396 % \u03b1-Fe_{2}O_{3} + ~4\u20135 % MgFe_{2}O_{4} (R_{wp} = 1.46\u20131.54 %); granos SEM de ~161 nm agrupan 6\u20139 cristalitos DRX (18.2 \u2192 28.7 nm)."),
-        ("02", "**Evidencia \u00f3ptica y vibracional.** Tauc resuelve 1.70 eV (espinela) y 2.01\u20132.06 eV (hematita); el an\u00e1lisis Raman *(l\u00e1minas 05\u201307)* confirma ambas fases y descarta magnetita o maghemita."),
+        ("02", "**Evidencia \u00f3ptica y vibracional.** Tauc resuelve 1.70 eV (espinela) y 2.01\u20132.06 eV (hematita); el Raman *(l\u00e1minas 05\u201307)* confirma que domina la hematita (91.5 % de coincidencia) y descarta maghemita y magnetita; junto con DRX y EDS respalda la presencia de MgFe_{2}O_{4}."),
         ("03", "**Decoloraci\u00f3n visible en 96 h.** Bajo luz ambiente, el polvo alcanza ~53 % de degradaci\u00f3n aparente en rojo (53.8 % corr. por volumen; 79.8 % en verde; n = 2) frente a controles estables."),
         ("04", "**Proyecci\u00f3n multifuncional.** El contraste de propiedades entre \u03b1-Fe_{2}O_{3} y MgFe_{2}O_{4} explica el potencial de heterouniones para fotocat\u00e1lisis, adsorci\u00f3n y dispositivos de alta frecuencia."),
     ]
@@ -1725,6 +1814,8 @@ def build_deck() -> Path:
             ARTICLE_ASSETS / "Centrifugado_card.jpg",
             ARTICLE_ASSETS / "Macerado_card.jpg",
             ARTICLE_FIGS / "uvvis_tauc.pdf",
+            ARTICLE_FIGS / "raman_spectragryph.pdf",
+            ARTICLE_FIGS / "raman_fityk.pdf",
             ARTICLE_FIGS / "methylene_summary_plot.jpg",
             ARTICLE_FIGS / "methylene_time_series.pdf",
         ]
@@ -1733,6 +1824,8 @@ def build_deck() -> Path:
     with tempfile.TemporaryDirectory(prefix="mgfe2o4_deck_") as tmp:
         tmp_dir = Path(tmp)
         uvvis_tauc_png = render_pdf_to_png(ARTICLE_FIGS / "uvvis_tauc.pdf", tmp_dir, "uvvis_tauc")
+        raman_spectragryph_png = render_pdf_to_png(ARTICLE_FIGS / "raman_spectragryph.pdf", tmp_dir, "raman_spectragryph")
+        raman_fityk_png = render_pdf_to_png(ARTICLE_FIGS / "raman_fityk.pdf", tmp_dir, "raman_fityk")
         timeseries_png = render_pdf_to_png(ARTICLE_FIGS / "methylene_time_series.pdf", tmp_dir, "methylene_time_series")
         panel_a_png = crop_methylene_panel_a(ARTICLE_FIGS / "methylene_summary_plot.jpg", tmp_dir)
         vesta_cropped = crop_transparent_margins(AVANCES_ASSETS / "crystalStructure_nobg.png", tmp_dir, "vesta_cropped.png")
@@ -1753,43 +1846,10 @@ def build_deck() -> Path:
         build_slide_03_xrd_sem_recap(prs, vesta_cropped)
         build_slide_04_uvvis_recap(prs, uvvis_tauc_png)
 
-        # Raman Placeholders (Slides 05-07)
-        build_raman_placeholder(
-            prs,
-            "Raman (785 nm): modos de hematita, espinela y ausencia de Fe_{3}O_{4}",
-            "Identificaci\u00f3n bif\u00e1sica",
-            "raman_voigt.pdf (panel izquierdo 125\u2013750 cm\u207b\u00b9)",
-            [
-                "\u2022 Montaje: 785 nm, filtro 0.1 % ND, objetivo 50\u00d7, 120 s; l\u00ednea base ALS (S/N = 291.0) y ajuste Voigt (R^{2} = 0.99212).",
-                "\u2022 7 modos de hematita \u03b1-Fe_{2}O_{3} (222.8\u2013608.4 cm^{-1}).",
-                "\u2022 Modos espinela MgFe_{2}O_{4} (185.4, 493.0, 658.0 cm^{-1}) y ausencia de magnetita (~668\u2013670 cm^{-1}) o maghemita.",
-            ],
-            placeholder_idx=1,
-        )
-        build_raman_placeholder(
-            prs,
-            "Confinamiento fon\u00f3nico, tiempos de vida y sobretono 2E_{u}(LO)",
-            "Confinamiento & 2.\u00ba orden",
-            "raman_confinement.png + raman_voigt.pdf (panel derecho)",
-            [
-                "\u2022 Corrimiento sistem\u00e1tico hacia menor n\u00famero de onda (\u0394\u03bd\u0303 = \u22122.96 cm^{-1}) por dominios de ~29 nm.",
-                "\u2022 Ensanchamiento lorentziano (\u0393_{L}) y tiempos de vida cortos (\u03c4 = 0.33\u20130.78 ps).",
-                "\u2022 Confirmaci\u00f3n de E_{u}(LO) en 658 cm^{-1} mediante sobretono 2E_{u}(LO) en 1311.21 cm^{-1} (+4.81 cm^{-1}).",
-            ],
-            placeholder_idx=2,
-        )
-        build_raman_placeholder(
-            prs,
-            "Ventana diagn\u00f3stica (560\u2013760 cm^{-1}) y selecci\u00f3n de modelos BIC",
-            "Inversi\u00f3n cati\u00f3nica \u03b4",
-            "raman_bic_diagnostic.pdf (2-Voigt vs. 3-Gaussian)",
-            [
-                "\u2022 Comparaci\u00f3n estad\u00edstica en 560\u2013760 cm^{-1}: modelo 2-Voigt (BIC = 235.1, R^{2} = 0.98917).",
-                "\u2022 Penalizaci\u00f3n a 3-Voigt (\u0394BIC = +12.2) y modelos gaussianos (\u0394BIC = +14.4 a +20.7).",
-                "\u2022 La cola lorentziana de 658 cm^{-1} absorbe el hombro 680\u2013720 cm^{-1}: no se cuantifica \u03b4 sin aislar la espinela.",
-            ],
-            placeholder_idx=3,
-        )
+        # Raman (Slides 05-07)
+        build_slide_05_raman_spectragryph(prs, raman_spectragryph_png)
+        build_slide_06_raman_fityk(prs, raman_fityk_png)
+        build_slide_07_raman_assignment(prs)
 
         # Methylene Blue (Slides 08-10)
         build_slide_08_methylene_setup(prs, panel_a_png)
