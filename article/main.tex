@@ -13,6 +13,7 @@
 \usepackage{geometry}
 \usepackage{courier}
 \usepackage{xfrac}
+\usepackage{siunitx}
 \usepackage{amsmath}
 %\usepackage{array}
 \usepackage{multirow}
@@ -39,20 +40,20 @@
 \renewcommand{\thesubsection}{\Alph{subsection}}
 \renewcommand{\thesubsubsection}{\arabic{subsubsection}}
 
-\title{Sintesis y Caracterizacion de $MgFe_2O_4$}
-\author{Martina García Mejía, Laura Alejandra Sosa Ballen }
+\title{Síntesis y Caracterización de heterostructura $\alpha-Fe_2O_3 $/$ MgFe_2O_4$ para aplicación en fotocatálisis de metileno azul}
+\author{Martina García Mejía, Laura Alejandra Sosa Ballén}
 \affil{Universidad Nacional de Colombia \\ D.C. Bogotá, Colombia
     \\ \texttt{	\textup{mgarciamej@unal.edu.co, lsosab@unal.edu.co  }}\\
 }
-\date{6 de Junio 2099}
+\date{3 de diciembre de 2026}
 
 \begin{document}
 
 \sloppy
 \maketitle
+
 \begin{abstract}
-\begin{abstract}
-Se sintetizó ferrita de magnesio ($MgFe_2O_4$) por el método de coprecipitación aparitr de nitratos de Fe$^{3+}$ y Mg$^{2+}$ con NH$_4$OH, seguida de calcinación a 400~\si{\celsius} y recalcinación a 600~\si{\celsius}. El análisis por difracción de rayos X con refinamiento Rietveld mostró que el producto no es una espinela pura, sino una mezcla bifásica dominada por hematita ($\alpha$-Fe$_2$O$_3$, 96.3~\% a 400~\si{\celsius} y 95.3~\% a 600~\si{\celsius}) con magnesioferrita minoritaria (3.7~\% y 4.7~\%, respectivamente). La recalcinación a 600~\si{\celsius} aumentó la cristalinidad y aumentó el tamaño de cristalito de Scherrer, que pasó de $\approx$18 a $\approx$29~nm; el parámetro de red de la espinela se expandió de 8.350(3) a 8.381(5)~\AA. Los granos observados por SEM  tuvieron una mediana de $\approx$161~nm. La reflectancia difusa por UV-Vis-NIR, analizada con las funciones de Kubelka--Munk y Tauc, resolvió dos bordes de absorción: uno en $\approx$1.70~eV asignado a la espinela y otro en $\approx$2.03~eV asignado a la hematita. La espectroscopía Raman confirmó los modos de la hematita, las bandas de la espinela y la ausencia de magnetita o maghemita. En un ensayo de degradación de metileno azul bajo luz ambiente, el polvo bifásico alcanzó una degradación aparente de $\approx$53~\% en el canal rojo tras 96~h.
+Se sintetizó ferrita de magnesio ($MgFe_2O_4$) por el método de coprecipitación a partir de nitratos de Fe$^{3+}$ y Mg$^{2+}$ con NH$_4$OH, seguida de calcinación a 400~\si{\celsius} y recalcinación a 600~\si{\celsius}. El análisis por difracción de rayos X con refinamiento Rietveld mostró que el producto no es una espinela pura, sino una mezcla bifásica dominada por hematita ($\alpha$-Fe$_2$O$_3$, 96.3~\% a 400~\si{\celsius} y 95.3~\% a 600~\si{\celsius}) con magnesioferrita minoritaria (3.7~\% y 4.7~\%, respectivamente). La recalcinación a 600~\si{\celsius} aumentó la cristalinidad y aumentó el tamaño de cristalito de Scherrer, que pasó de $\approx$18 a $\approx$29~nm; el parámetro de red de la espinela se expandió de 8.350(3) a 8.381(5)~\AA. Los granos observados por SEM  tuvieron una mediana de $\approx$161~nm. La reflectancia difusa por UV-Vis-NIR, analizada con las funciones de Kubelka--Munk y Tauc, resolvió dos bordes de absorción: uno en $\approx$1.70~eV asignado a la espinela y otro en $\approx$2.03~eV asignado a la hematita. La espectroscopía Raman confirmó los modos de la hematita, las bandas de la espinela y la ausencia de magnetita o maghemita. En un ensayo de degradación de metileno azul bajo luz ambiente, el polvo bifásico alcanzó una degradación aparente de $\approx$53~\% en el canal rojo tras 96~h.
 \end{abstract}
 
 \textbf{Palabras clave:} magnesioferrita, hematita, coprecipitación, difracción de rayos X, refinamiento Rietveld, espectroscopía Raman, brecha de energía, fotocatálisis,  de metileno azul
@@ -60,7 +61,7 @@ Se sintetizó ferrita de magnesio ($MgFe_2O_4$) por el método de coprecipitaci�
 
     \vspace{2mm}
     
-\end{abstract}
+
 
 
 \begin{multicols}{2}
@@ -376,6 +377,34 @@ Banda & $\tilde{\nu}_0$ ($\mathrm{cm}^{-1}$) & $\Delta\tilde{\nu}$ ($\mathrm{cm}
 
 \section{Degradación fotocatalítica de azul de metileno}
 \label{sec:methylene}
+El mecanismo de degradación fotocatalizada de impurezas de base orgánica es:\cite{shahid2013}
+\begin{itemize}
+    \item los materiales semiconductores(como es el caso de nuestra ferrita) absorben la luz y, como resultado de esta fotoexcitación, se genera el par electrón-hueco en la superficie del fotocatalizador
+    \begin{equation}
+\mathrm{MgFe_2O_4} + h\nu \longrightarrow \mathrm{MgFe_2O_4}\left(e^{-}_{\mathrm{CB}} + h^{+}_{\mathrm{VB}}\right)
+\end{equation}
+    \item El alto potencial de oxidación del hueco ( $h^{+}_{\mathrm{CB}}$) provoca la oxidación directa de la materia orgánica (por ejemplo, tinte) y se generan algunos intermedios reactivos
+    \begin{align}
+        h^{+}_{\mathrm{VB}} + \mathrm{dye} &\longrightarrow \mathrm{dye}^{\bullet+} \longrightarrow \text{oxidación del colorante} \label{eq:oxidacion-dye}
+    \end{align}
+    
+    \item Se generan radicales hidroxilo(una especie altamente reactiva) también puede generarse ya sea por descomposición de moléculas de agua o por reacción del ion hidroxilo ($OH^{-}$ ) con un hueco.
+    \begin{align}
+    h^{+}_{\mathrm{VB}} + \mathrm{H_2O} &\longrightarrow \mathrm{H^{+}} + {}^{\bullet}\mathrm{OH} \label{eq:hueco-agua}\\
+    h^{+}_{\mathrm{VB}} + \mathrm{OH^{-}} &\longrightarrow {}^{\bullet}\mathrm{OH} \label{eq:hueco-oh}
+\end{align}
+Los radicales hidroxilo son oxidantes altamente no específicos con un potencial de oxidación ( E 0  = +3,06 V). Como resultado de la reacción de los radicales hidroxilo con impurezas orgánicas, se produce la mineralización parcial o completa de los compuestos orgánicos. Además, los aniones superóxido también se generan por la reducción del oxígeno molecular, lo que puede ocurrir debido a la presencia de electrones en la banda de conducción en la superficie del fotocatalizador.
+\begin{align}    
+e^{-}_{\mathrm{CB}} + \mathrm{O_2} &\longrightarrow {}^{\bullet}\mathrm{O_2^{-}} \label{eq:superoxido}
+\end{align}
+    La presencia de captadores de base orgánica provoca la formación de peróxidos orgánicos o peróxido de hidrógeno con la ayuda de aniones radicales peróxido.Los electrones de la banda de conducción también son responsables de la producción de radicales hidroxilo, especies que han sido identificadas como la principal causa de degradación de compuestos orgánicos.
+    \begin{align}
+{}^{\bullet}\mathrm{O_2^{-}} + \mathrm{dye} &\longrightarrow \mathrm{dye} + \mathrm{OO}^{\bullet} \label{eq:superoxido-dye}\\
+{}^{\bullet}\mathrm{O_2^{-}} + \mathrm{HO_2}^{\bullet} + \mathrm{H^{+}} &\longrightarrow \mathrm{H_2O_2} + \mathrm{O_2} \label{eq:peroxido}
+\end{align}
+
+\end{itemize}
+
 
 Para evaluar la respuesta fotocatalítica del polvo bifásico en el rango visible ($E_g \approx 1.70$--$2.06\,\mathrm{eV}$)\cite{khaliqDualionEngineeredSpinel2026,agustinaSynthesisCharacterizationZnO2023,thakurManganeseFerriteBased2026}, se realizó un ensayo de decoloración de azul de metileno (AM) durante $96\,\mathrm{h}$ (23 al 27 de noviembre) comparando por duplicado vasos con catalizador suspendido ($\mathrm{H1}$, $\mathrm{H2}$) frente a controles sin catalizador ($\mathrm{C1}$, $\mathrm{C2}$) bajo iluminación ambiente/solar. La evolución óptica se cuantificó en \texttt{methylene\_colorimetry.ipynb} sobre 11 fotografías laterales validadas mediante regiones de interés en cada líquido y su referencia adyacente de papel blanco, aplicando linealización sRGB, absorbancia efectiva tipo Beer--Lambert en el canal rojo ($A_R$), corrección de balance de masa por evaporación ($100\,\mathrm{mL} \to 80$--$82\,\mathrm{mL}$) y diferencia perceptual CIELAB $\Delta E_{2000}$ (Figs.~\ref{fig:methylene_summary} y \ref{fig:methylene_series}).
 
@@ -409,18 +438,10 @@ Próximos pasos:
     \item Refinar con HighScore Plus añadiendo orientación preferida (March--Dollase) y parámetros de tamaño/deformación.
 \end{itemize}
 
-\subsection{Propiedades del material}
+\section{Propiedades del material}
 \begin{itemize}
   \begin{itemize}
-    \item $\mathrm{MgFe_2O_4}$ es un semiconductor magnético blando de tipo $n$
-    con estructura de espinela parcialmente inversa. Presenta alta sensibilidad,
-    buena estabilidad química y una banda prohibida de $\sim 2{,}0\,\mathrm{eV}$,
-    lo que la hace adecuada para una amplia gama de aplicaciones: catálisis
-    heterogénea, adsorción, sensores, degradación de contaminantes orgánicos,
-    baterías de ion litio y división fotoelectroquímica del agua. Además, su alta
-    temperatura de Curie la convierte en una candidata potencial para la
-    espintrónica~\cite{wu2014}. En~\cite{lee1999} se halló una temperatura de
-    Néel de $710 \pm 3\,\mathrm{K}$.
+    \item $\mathrm{MgFe_2O_4}$ es un semiconductor magnético blando de tipo $n$ con estructura de espinela parcialmente inversa. Presenta alta sensibilidad,buena estabilidad química y una banda prohibida de $\sim 2{,}0\,\mathrm{eV}$,lo que la hace adecuada para una amplia gama de aplicaciones: catálisis heterogénea, adsorción, sensores, degradación de contaminantes orgánicos, baterías de ion litio y división fotoelectroquímica del agua. Además, su alta temperatura de Curie la convierte en una candidata potencial para la espintrónica~\cite{wu2014}. En~\cite{lee1999} se halló una temperatura de Néel de $710 \pm 3\,\mathrm{K}$.
 
     Esta ferrita posee alta resistividad y bajas pérdidas dieléctricas. Es la
     ferrita blanda con mayor resistividad y menor pérdida dieléctrica, por lo que
