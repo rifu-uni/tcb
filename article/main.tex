@@ -87,7 +87,7 @@ Para discriminar entre una fase espinela pura y una mezcla multifásica, la difr
 En el plano óptico y electrónico, la $\mathrm{MgFe}_2\mathrm{O}_4$ es un semiconductor tipo $n$ con una brecha energética prohibida en la región visible ($\sim 1.6\text{--}2.6\text{ eV}$, sensible al método de preparación, tamaño de grano, vacancias de oxígeno y grado de inversión)\cite{khaliqDualionEngineeredSpinel2026,rameshEffectAnnealingTemperature2026,tahirPhaseFormationDielectric2024}. En la estructura de bandas de las ferritas espinela, los estados $3d$ de los iones metálicos se ubican entre la banda de valencia formada por orbitales $\mathrm{O}(2p)$ y los estados vacíos de conducción, desdoblándose por efecto del campo cristalino en niveles octaédricos ($t_{2g}$ y $e_g$, con separación $\Delta_{\mathrm{cf},O} \sim 1.70\text{--}1.75\text{ eV}$) y tetraédricos ($e$ y $t_2$, con $\Delta_{\mathrm{cf},t} \sim 1.55\text{ eV}$)\cite{thanhStructuralOpticalMagnetic2024}. En consecuencia, la respuesta óptica en el cercano infrarrojo y el visible refleja tanto transiciones internas de campo ligando $d\text{--}d$ del $\mathrm{Fe}^{3+}$ como transiciones de transferencia de carga ligando-metal $\mathrm{O}(2p) \to \mathrm{Fe}(3d)$ moduladas por la ocupación tetraédrica y octaédrica\cite{leeControllingDegreeInversion2023,rameshEffectAnnealingTemperature2026,thanhStructuralOpticalMagnetic2024}. A partir de espectros de reflectancia difusa $R$, el coeficiente de absorción efectivo se estima mediante la función de Kubelka--Munk, $F(R) = (1-R)^2/(2R) \propto \alpha$, y la brecha óptica $E_g$ se extrapola con la relación de Tauc, $[F(R)h\nu]^n = A(h\nu - E_g)$, tomando $n=2$ para transiciones directas permitidas y $n=1/2$ para indirectas\cite{rameshEffectAnnealingTemperature2026,khaliqDualionEngineeredSpinel2026}. Cuando coexisten fases semiconductoras distintas ---como espinela $\mathrm{MgFe}_2\mathrm{O}_4$ y hematita $\alpha\text{-Fe}_2\mathrm{O}_3$ ($E_g \approx 2.0\text{--}2.2\text{ eV}$)--- sus bordes de absorción superpuestos y posibles colas de Urbach originadas en estados localizados de defecto se manifiestan como regímenes lineales diferenciables en el diagrama de Tauc\cite{rameshEffectAnnealingTemperature2026,thanhStructuralOpticalMagnetic2024}.
 
 \section{Procedimiento y Montaje Experimental}
-\subsection{Sintesis}
+\subsection{Síntesis}
 El $MgFe_2O_4$ se sintetizó por el método de co-precipitación, el cual consiste en precipitar simultáneamente los hidróxidos de los cationes a partir de una solución acuosa de sus sales, controlando el pH, la temperatura y la velocidad de agitación para favorecer una mezcla íntima y homogénea a nivel atómico. A partir de la fase precipitada se obtiene el óxido mixto mediante calcinación.
 
 \subsubsection{Estequiometría}
@@ -150,7 +150,7 @@ El sólido lavado se secó a $90^\circ C$ durante 12 horas para eliminar el agua
     2\,Fe(OH)_3 + Mg(OH)_2 \rightarrow MgFe_2O_4 + 4\,H_2O
 \end{equation}
 
-Posteriormente se maceró el material en mortero de ágata hasta obtener un polvo fino de tamaño uniforme (Fig.~\ref{fig:lavado_macerado}b) y se calcinó a $400^\circ C$ durante 2 horas para consolidar la fase espinela deseada. \textbf{Objetivo:} homogeneizar el tamaño de partícula (mejor contacto entre granos y mejor respuesta en las mediciones de DRX/SEM) y alcanzar la temperatura mínima de formación de la espinela.
+Posteriormente se maceró el material en mortero de ágata hasta obtener un polvo fino de tamaño uniforme (Fig.~\ref{fig:lavado_macerado}b) y se calcinó a $400^\circ\mathrm{C}$ durante $2\,\mathrm{h}$ para consolidar la fase espinela deseada. \textbf{Objetivo:} homogeneizar el tamaño de partícula (mejor contacto entre granos y mejor respuesta en las mediciones de DRX/SEM) y alcanzar la temperatura mínima de formación de la espinela. Posteriormente, una fracción del polvo se recalcinó a $600^\circ\mathrm{C}$ durante $2\,\mathrm{h}$ para evaluar la evolución estructural y cristalinidad frente al tratamiento a $400^\circ\mathrm{C}$.
 
 \begin{figure}[H]
     \centering
@@ -168,43 +168,10 @@ Posteriormente se maceró el material en mortero de ágata hasta obtener un polv
     \label{fig:lavado_macerado}
 \end{figure}
 
-\subsubsection{Caracterización}
-El polvo obtenido se sometió a las siguientes mediciones:
-\begin{itemize}
-    \item 24 de septiembre: espectroscopía UV-Vis-NIR para obtener la curva de reflectancia, y difracción de rayos X en el rango $2\theta = 20^\circ$ a $80^\circ$.
-    \item 25 de septiembre: microscopía electrónica de barrido (SEM).
-    \item Finalmente se recalcinó a $600^\circ C$ durante 2 horas para mejorar la cristalinidad de la fase espinela y se repitió la medición de DRX.
-\end{itemize}
-
-
-
-
-
-
-
-
-
-
-\subsection{SEM}
-El polvo se fijó sobre cinta conductora de carbono en un porta-muestras y se introdujo en la cámara de vacío del microscopio electrónico de barrido (TESCAN VEGA3, 20 kV; Fig.~\ref{fig:sem_camara}). El tamaño de grano combinado (20k$\times$ y 36k$\times$) presenta una mediana de $161.2$ nm y media de $170.8 \pm 3.0$ nm ($N = 587$ granos con \texttt{scikit-image}; mediana $161.3$ nm y media $162.9 \pm 2.3$ nm con \texttt{pyclesperanto} en GPU Apple M3, $N = 635$; ver Sección~\ref{sec:analisis}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\linewidth]{assets/SEM.png}
-    \caption{Cámara de alto vacío y porta-muestras del microscopio electrónico de barrido (TESCAN VEGA3) empleado para la caracterización morfológica y microanálisis EDS.}
-    \label{fig:sem_camara}
-\end{figure}
-
-\subsection{UVisNear}
-Reflectancia difusa UV-Vis-NIR (esfera integradora): espectro limpio, análisis Kubelka--Munk y gráficas de Tauc con dos líneas (dos fases), ver Sección~\ref{sec:analisis} y Fig.~\ref{fig:tauc}.
-
-\subsection{XDR}
-Difractogramas en $2\theta = 20$--$80^\circ$ (400\ \textdegree C) y $10$--$75^\circ$ (600\ \textdegree C): identificación de fases, refinamiento Rietveld de dos fases y tamaño de cristalito, ver Sección~\ref{sec:analisis} y Figs.~\ref{fig:hxpfit}--\ref{fig:xrdsize}.
-
 \section{Análisis}
 \label{sec:analisis}
 
-El análisis cuantitativo completo (extracción de datos, limpieza, ajustes e incertidumbres) está documentado en los cuadernos de Jupyter \texttt{sem\_grain\_analysis.ipynb}, \texttt{xrd\_rietveld\_analysis.ipynb} y \texttt{uvvis\_analysis.ipynb} (directorio \texttt{analysis/notebooks}); los proyectos de HighScore Plus con la cuantificación final están en \texttt{analysis/highscore/400} y \texttt{analysis/highscore/600}.
+El análisis cuantitativo completo (extracción de datos, limpieza, ajustes e incertidumbres) está documentado en los cuadernos de Jupyter \texttt{xrd\_\allowbreak rietveld\_\allowbreak analysis.ipynb}, \texttt{sem\_\allowbreak grain\_\allowbreak analysis.ipynb}, \texttt{uvvis\_\allowbreak analysis.ipynb}, \texttt{raman\_\allowbreak analysis.ipynb} y \texttt{methylene\_\allowbreak colorimetry.ipynb} (directorio \texttt{analysis/\allowbreak notebooks}); los proyectos de HighScore Plus con la cuantificación final de DRX están en \texttt{analysis/\allowbreak highscore/400} y \texttt{analysis/\allowbreak highscore/600}.
 
 \subsection{Identificación de fases y cuantificación (DRX)}
 
@@ -228,18 +195,21 @@ las trece reflexiones indexadas de la fase mayoritaria, desde (012) en $24.13^{\
 
 En la espinela (Fig.~\ref{fig:vesta}b), los oxígenos $32e$ forman un empaquetado cúbico compacto ligeramente distorsionado de parámetro efectivo $a/2 \approx 4.18$ \r{A}, sobre el cual los Mg$^{2+}$ ocupan los sitios tetraédricos $8a$ y los Fe$^{3+}$ los octaédricos $16d$ (espinela normal idealizada del modelo, con las ocupaciones de las estructuras de referencia), en la proporción de sitios 1:2 que exige la estequiometría MgFe$_2$O$_4$: cada tetraedro (Mg) comparte vértices con cuatro octaedros (Fe) y los octaedros comparten aristas entre sí, tejiendo la red tridimensional de la Fig.~\ref{fig:vesta}b. Las extinciones de $Fd\bar{3}m$ dejan su firma inequívoca en el patrón: el centrado $F$ exige paridad uniforme en $h,k,l$ y el deslizamiento diamante suprime las familias pares con $h+k+l \neq 4n$, de modo que solo se observan las series de índices todos impares, (111), (311) y (511), y las todas pares con $h+k+l = 4n$, (220), (400), (422) y (440), mientras que reflexiones teóricamente extinguidas como (200), (222) y (420) no aparecen en ninguno de los dos difractogramas. La métrica cúbica $d_{(hkl)} = a/\sqrt{h^2+k^2+l^2}$ reduce además la indexación espinela a una única incógnita: con $a = 8.350(3)$ \r{A} (XRD1) las reflexiones (220), (311), (400) y (440) se calculan en $30.25^{\circ}$, $35.62^{\circ}$, $43.32^{\circ}$ y $62.92^{\circ}$, y con la red expandida $a = 8.381(5)$ \r{A} (XRD2) en $30.14^{\circ}$, $35.49^{\circ}$, $43.15^{\circ}$ y $62.65^{\circ}$, en concordancia con las posiciones medidas y con la evidencia de la Fig.~\ref{fig:hxpfit}: el reflejo aislado (220) a $30.12$--$30.25^\circ$ constituye la huella diagnóstica de la fase, (511) a $57.03^\circ$ emerge como precursor discernible en el flanco de (018), y (440) a $62.63^\circ$ asienta la métrica expandida, mientras que (311) queda convolucionada, sin hombro resoluble, en el flanco de la intensa (110) de hematita. El desplazamiento anti-correlacionado de la espinela frente a sus vecinas de hematita queda así anclado a la cristalografía de la celda refinada y no a corrimientos instrumentales de cero.
 
+\end{multicols}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{assets/crystalStructure.png}
+    \includegraphics[width=0.72\textwidth]{assets/crystalStructure.png}
     \caption{Modelado cristalográfico en VESTA a partir del refinamiento Rietveld con HighScore Plus 3.0: (a) Celda hexagonal de hematita $\alpha$-Fe$_2$O$_3$ (grupo espacial $R\bar{3}c$, No.~167), mostrando la conectividad de octaedros FeO$_6$ y los ejes cristalográficos ($a = 5.0358\text{--}5.0378\text{ \AA}$, $c = 13.746\text{--}13.759\text{ \AA}$); (b) Celda cúbica de espinela MgFe$_2$O$_4$ (grupo espacial $Fd\bar{3}m$, No.~227), ilustrando la red tridimensional de tetraedros (Mg) y octaedros (Fe) coordinados con oxígeno ($a = 8.350\text{--}8.381\text{ \AA}$).}
     \label{fig:vesta}
 \end{figure}
+\begin{multicols}{2}
 
 La fracción de espinela permanece en $\approx 4$--$5\%$ en peso en ambas pasadas ($96.3/3.7\%$ a 400\ \textdegree C y $95.3/4.7\%$ a 600\ \textdegree C); la recalcinación consolida la estructura y cristalinidad sin revertir la fase mayoritaria. El FWHM global cae de $0.474^\circ$ a $0.275^\circ$ y el tamaño de cristalito Scherrer crece de $\approx 18$ a $\approx 29$ nm. Los ajustes presentan $R_{wp}=1.46\%$ (400\ \textdegree C) y $1.54\%$ (600\ \textdegree C) con $\mathrm{GOF} \approx 0.72$.
 
+\end{multicols}
 \begin{table}[H]
 \centering\footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{6pt}
 \caption{Cuantificación de fases por Rietveld (HighScore Plus 3.0, factor Hill--Howard $S\,Z\,M\,V$) y análisis de tamaño de cristalito (Cu K$\alpha$, $\lambda = 1.5406$ \r{A}). Las fracciones y celdas provienen de HighScore Plus; FWHM y tamaños, del análisis de picos.}
 \label{tab:fases}
 \begin{tabular}{lcc}
@@ -262,10 +232,11 @@ Williamson--Hall: $\varepsilon$ & $0.0006 \pm 0.0010$ & $0.0019 \pm 0.0004$ \\
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figs/xrd_highscore.png}
+    \includegraphics[width=0.84\textwidth]{figs/xrd_highscore.png}
     \caption{Perfiles de DRX observados ($Y_{\mathrm{obs}}$), ajustes Rietveld ($Y_{\mathrm{calc}}$) y curvas de diferencia ($Y_{\mathrm{obs}} - Y_{\mathrm{calc}}$) para XRD1 (400\ \textdegree C) y XRD2 (600\ \textdegree C) refinados con HighScore Plus 3.0. Se indican las posiciones de Bragg y los índices de Miller $(hkl)$ canónicos para la fase mayoritaria (hematita $\alpha$-Fe$_2$O$_3$, en rojo/vino) y la fase minoritaria (espinela MgFe$_2$O$_4$, en azul). El recuadro interior en XRD2 muestra el detalle de la región $29^\circ$--$37^\circ$: el pico diagnóstico (220) de espinela sobresale aislado a $30.12^\circ$ sobre la línea base, mientras que (311) a $35.48^\circ$ queda convolucionada en el flanco de la intensa (110) de hematita ($35.61^\circ$, once y media más alta; $\Delta 2\theta = 0.13^\circ$, FWHM $= 0.275^\circ$), sin hombro resoluble a la fracción de 4.7\,\% peso; la fase se corrobora adicionalmente con (511) a $57.03^\circ$ y (440) a $62.63^\circ$, desplazadas por la expansión de red ($a = 8.350 \to 8.381$ \r{A}).}
     \label{fig:hxpfit}
 \end{figure}
+\begin{multicols}{2}
 
 \subsection{Tamaño de cristalito: Scherrer y Williamson--Hall}
 
@@ -279,55 +250,156 @@ con $\beta = \sqrt{\mathrm{FWHM}^2 - \beta_{inst}^2}$ el ancho integral corregid
 \end{equation}
 (con $\beta$ en radianes y $\lambda$ en \r{A}, $D$ en nm $= K\lambda/(\beta\cos\theta)\times 0.1$). Al graficar $\beta\cos\theta$ frente a $4\sin\theta/\lambda$, el \textbf{intercepto} es $K\lambda/D$ (tamaño) y la \textbf{pendiente} es $\varepsilon\lambda$ (microdeformación). Los resultados por reflexión (Tabla~\ref{tab:fases}) muestran crecimiento de $D \approx 18$ nm a $D \approx 29$ nm (Scherrer) con la recalcinación; en Williamson--Hall, a 600\ \textdegree C $D \approx 76 \pm 30$ nm y $\varepsilon \approx 0.0019 \pm 0.0004$, mientras que a 400\ \textdegree C la deformación no es resoluble ($\varepsilon = 0.0006 \pm 0.0010$, compatible con cero): el ensanchamiento está dominado por el tamaño de cristalito.
 
+\end{multicols}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figs/xrd_size.png}
+    \includegraphics[width=0.82\textwidth]{figs/xrd_size.png}
     \caption{Izquierda: distribución de tamaños de Scherrer por reflexión para ambas muestras. Derecha: gráfica de Williamson--Hall.}
     \label{fig:xrdsize}
 \end{figure}
+\begin{multicols}{2}
 
 \subsection{Tamaño de grano (SEM) y distribución}
 
-Las micrografías de la muestra calcinada a 400\ \textdegree C (VEGA3, 20 kV) se segmentaron en el cuaderno \texttt{sem\_grain\_analysis.ipynb} contrastando el pipeline in-house frente a dos bibliotecas de referencia (\texttt{scikit-image} en CPU y \texttt{pyclesperanto} acelerado por GPU Apple M3 mediante OpenCL/Metal): (1) recorte exacto de la barra inferior de información guiado por los metadatos del equipo (\texttt{ImageStripSize} $= 90$ px; la eliminación de este artefacto garantiza la pureza del área analizada); (2) nivelación morfológica de fondo (\textit{white top-hat}, radio 25 px) para compensar halos de carga por electrones secundarios y suavizado gaussiano ($\sigma = 2$ px); (3) umbral de Otsu + apertura/cierre morfológicos y exclusión de objetos en los bordes; (4) separación de aglomerados mediante watershed compacto sobre picos de distancia euclidiana (\texttt{scikit-image}) o etiquetado Voronoi--Otsu en GPU (\texttt{pyclesperanto}); (5) diámetro circular equivalente $d = 2\sqrt{A/\pi}$ de cada región con $d > 5$ px, convertido a nanómetros con el tamaño de píxel de los metadatos (13.51 nm/px a 20k$\times$; 7.51 nm/px a 36k$\times$). Ambos métodos de referencia convergen estrechamente ($\Delta d_{50} < 1.5$ nm): en la distribución combinada de 20k$\times$ y 36k$\times$, \texttt{scikit-image} ($N = 587$ granos) arroja una mediana de $161.2$ nm y media de $170.8 \pm 3.0$ nm ($d_{10} = 87.6$ nm, $d_{90} = 263.6$ nm), mientras que \texttt{pyclesperanto} en GPU ($N = 635$ granos) da una mediana de $161.3$ nm y media de $162.9 \pm 2.3$ nm ($d_{10} = 90.2$ nm, $d_{90} = 227.7$ nm). La incertidumbre combina estadística de conteo ($s_d/\sqrt{N}$) y el límite de resolución ($\approx 2$ px por grano).
+El polvo se fijó sobre cinta conductora de carbono en un porta-muestras y se analizó en el microscopio electrónico de barrido (TESCAN VEGA3, 20 kV; Fig.~\ref{fig:sem_camara}). Las micrografías de la muestra calcinada a 400\ \textdegree C se segmentaron en el cuaderno \texttt{sem\_grain\_analysis.ipynb} contrastando el pipeline in-house frente a dos bibliotecas de referencia (\texttt{scikit-image} en CPU y \texttt{pyclesperanto} acelerado por GPU Apple M3 mediante OpenCL/Metal): (1) recorte exacto de la barra inferior de información guiado por los metadatos del equipo (\texttt{ImageStripSize} $= 90$ px; la eliminación de este artefacto garantiza la pureza del área analizada); (2) nivelación morfológica de fondo (\textit{white top-hat}, radio 25 px) para compensar halos de carga por electrones secundarios y suavizado gaussiano ($\sigma = 2$ px); (3) umbral de Otsu + apertura/cierre morfológicos y exclusión de objetos en los bordes; (4) separación de aglomerados mediante watershed compacto sobre picos de distancia euclidiana (\texttt{scikit-image}) o etiquetado Voronoi--Otsu en GPU (\texttt{pyclesperanto}); (5) diámetro circular equivalente $d = 2\sqrt{A/\pi}$ de cada región con $d > 5$ px, convertido a nanómetros con el tamaño de píxel de los metadatos (13.51 nm/px a 20k$\times$; 7.51 nm/px a 36k$\times$). Ambos métodos de referencia convergen estrechamente ($\Delta d_{50} < 1.5$ nm): en la distribución combinada de 20k$\times$ y 36k$\times$, \texttt{scikit-image} ($N = 587$ granos) arroja una mediana de $161.2$ nm y media de $170.8 \pm 3.0$ nm ($d_{10} = 87.6$ nm, $d_{90} = 263.6$ nm), mientras que \texttt{pyclesperanto} en GPU ($N = 635$ granos) da una mediana de $161.3$ nm y media de $162.9 \pm 2.3$ nm ($d_{10} = 90.2$ nm, $d_{90} = 227.7$ nm). La incertidumbre combina estadística de conteo ($s_d/\sqrt{N}$) y el límite de resolución ($\approx 2$ px por grano).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figs/sem_grain_distribution.png}
+    \includegraphics[width=0.85\linewidth]{assets/SEM.png}
+    \caption{Cámara de alto vacío y porta-muestras del microscopio electrónico de barrido (TESCAN VEGA3) empleado para la caracterización morfológica y microanálisis EDS.}
+    \label{fig:sem_camara}
+\end{figure}
+
+\end{multicols}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figs/sem_grain_distribution.png}
     \caption{Distribución de tamaños de grano y curvas lognormales comparando los pipelines robustos de segmentación (\texttt{scikit-image}, \texttt{pyclesperanto} GPU e in-house limpio) para las micrografías a 20k$\times$ y 36k$\times$ (muestra calcinada a 400\ \textdegree C).}
     \label{fig:semgrano}
 \end{figure}
+\begin{multicols}{2}
 
 El tamaño de grano de SEM ($\approx 161$--$171$ nm) es sistemáticamente mayor que el tamaño de cristalito de Scherrer ($\approx 18$--$29$ nm): los granos observados son aglomerados policristalinos que contienen varios cristalitos coherentes, como es típico en polvos obtenidos por co-precipitación.
 
 \subsection{Composición y relaciones másicas (EDS y UV-Vis)}
 
-La cuantificación EDS (XFlash 410, 30 kV) embebida en el archivo \texttt{.spx} da Fe $62.3 \pm 2.6$ \% peso, O $35.7$ \% peso, C $5.7$ \% peso (atribuido principalmente a la cinta adhesiva de carbono) y Mg $0.9 \pm 1.1$ \% peso. Excluyendo el carbono, la composición es Fe $63.0$ \%, O $36.1$ \%, Mg $0.9$ \% en peso. La relación másica Fe:Mg medida ($\approx 69:1$) difiere de la estequiométrica ($4.60:1$) porque la línea Mg K$\alpha$ (1.253 keV) es próxima al límite de detección y se solapa con el fondo bajo los picos de Fe, lo que subestima el Mg; además, el Mg$^{2+}$ es móvil y puede perderse parcialmente en los lavados, en línea con el exceso de hematita observado por DRX.
+La cuantificación EDS (Bruker XFlash 410, 30 kV) embebida en el archivo \texttt{.spx} da Fe $62.3 \pm 1.6$ \% peso, O $35.7 \pm 4.7$ \% peso, C $5.7 \pm 1.4$ \% peso (atribuido principalmente a la cinta adhesiva de carbono) y Mg $0.90 \pm 0.10$ \% peso (Fig.~\ref{fig:eds}). Excluyendo el carbono, la composición normalizada es Fe $63.0 \pm 1.6$ \%, O $36.1 \pm 4.8$ \%, Mg $0.91 \pm 0.10$ \% en peso. La relación másica Fe:Mg medida ($\approx 69.2:1$) difiere de la estequiométrica ($4.60:1$) porque la línea Mg K$\alpha$ (1.253 keV) es próxima al límite de detección y se solapa con el fondo bajo los picos de Fe, lo que subestima el Mg; además, el Mg$^{2+}$ es móvil y puede perderse parcialmente en los lavados, en línea con el exceso de hematita observado por DRX.
 
-En reflectancia UV-Vis-NIR (esfera integradora), el polvo presenta $R \approx 6.5\%$ en el visible 400--700 nm (pigmento oscuro café-rojizo) y una meseta NIR con $R \approx 0.37$ a 1500--2500 nm. El espectro se articula en torno a una \textbf{zona de cambio de detector a 1.55--1.78 eV (695--800 nm)}, donde el cruce PMT/InGaAs y la baja reflectancia ($R \approx 15\%$) producen un ruido elevado (sombreado en gris en la figura). Por debajo de esa zona, el \textbf{régimen NIR previo al ruido (1.10--1.45 eV)} se asocia a transiciones de campo ligando del Fe$^{3+}$ ${}^{6}A_{1g} \rightarrow {}^{4}T_{1g}$ y a estados de espinela sub-bandgap ($E_g \approx 0.80$--$1.12$ eV). Por encima, en el régimen interband, tanto en la representación de Tauc directa ($n=2$) como en la indirecta ($n=1/2$) se observan \textbf{dos regímenes lineales}, correspondientes a las \textbf{dos fases} cuantificadas por DRX: para la espinela minoritaria MgFe$_2$O$_4$, el borde de menor energía extrapola a $E_{g,1} \approx 1.70$ eV ($n=2$, ventana 1.78--2.00 eV, $R^2=0.974$; $n=1/2$, ventana 2.02--2.28 eV a $y=0$, $R^2=0.989$); para la hematita mayoritaria $\alpha$-Fe$_2$O$_3$, la tangente pronunciada del borde extrapola a $E_{g,2} = 2.03 \pm 0.02$ eV ($n=2$, ventana 2.05--2.28 eV, $R^2=0.993$; $n=1/2$, intersección de línea base en $2.01 \pm 0.01$ eV), en excelente acuerdo con los valores de la literatura (hematita $\approx 2.0$--$2.2$ eV; MgFe$_2$O$_4$ $\approx 1.6$--$1.9$ eV). Al ser la hematita la fase mayoritaria, su señal domina el borde superior del espectro.
-
+\end{multicols}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figs/uvvis_tauc.png}
-    \caption{Análisis Kubelka--Munk y gráficas de Tauc directa ($n=2$, con recuadro de zoom) e indirecta ($n=1/2$). Se distinguen dos regímenes ópticos: \textbf{Regimen A} (NIR, 1.10--1.45 eV, previo al ruido) y \textbf{Regimen B} (interband, 1.78--2.28 eV), con dos ajustes lineales en este último correspondientes a las dos fases: espinela MgFe$_2$O$_4$ ($E_{g,1} \approx 1.70$ eV) y hematita $\alpha$-Fe$_2$O$_3$ ($E_{g,2} = 2.01$--$2.03$ eV). La zona de cambio de detector PMT/InGaAs a 1.55--1.78 eV (695--800 nm) aparece sombreada en gris.}
-    \label{fig:tauc}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{figs/sem_eds.png}
-    \caption{Espectro EDS con las líneas identificadas y cuantificación en \% peso.}
+    \includegraphics[width=0.80\textwidth]{figs/sem_eds.png}
+    \caption{Espectro EDS con las líneas identificadas y cuantificación en \% peso (barras de error $1\sigma$).}
     \label{fig:eds}
 \end{figure}
+\begin{multicols}{2}
+
+En reflectancia difusa UV-Vis-NIR ($200$--$2500$ nm, esfera integradora; Fig.~\ref{fig:uvvis_spectrum}), el polvo presenta $R \approx 6.5\%$ en el visible 400--700 nm (pigmento oscuro café-rojizo) y una meseta NIR con $R \approx 0.37$ a 1500--2500 nm. El espectro se articula en torno a una \textbf{zona de cambio de detector a 1.55--1.78 eV (695--800 nm)}, donde el cruce PMT/InGaAs y la baja reflectancia ($R \approx 15\%$) producen artefactos y un ruido elevado (sombreado en gris en la Fig.~\ref{fig:tauc}). Por debajo de esa zona, el \textbf{régimen NIR previo al ruido (1.10--1.45 eV)} se asocia a transiciones de campo ligando del Fe$^{3+}$ ${}^{6}A_{1g} \rightarrow {}^{4}T_{1g}$ y a estados de espinela sub-bandgap ($E_g \approx 0.80$--$1.12$ eV). Por encima, en el régimen interband, tanto en la representación de Tauc directa ($n=2$) como en la indirecta ($n=1/2$) se observan \textbf{dos regímenes lineales}, correspondientes a las \textbf{dos fases} cuantificadas por DRX: para la espinela minoritaria MgFe$_2$O$_4$, el borde de menor energía extrapola a $E_{g,1} = 1.70 \pm 0.03$ eV ($n=2$, ventana 1.78--2.00 eV, $R^2=0.974$; $n=1/2$, ventana 2.02--2.28 eV a $y=0$, $E_{g,1} = 1.70 \pm 0.02$ eV, $R^2=0.989$); para la hematita mayoritaria $\alpha$-Fe$_2$O$_3$, la tangente pronunciada del borde extrapola a $E_{g,2} = 2.03 \pm 0.02$ eV a $y=0$ e intersección de línea base en $2.06 \pm 0.02$ eV ($n=2$, ventana 2.05--2.28 eV, $R^2=0.993$), mientras que en el gráfico indirecto ($n=1/2$) la intersección con la línea base sub-borde (1.78--2.00 eV, $R^2=0.997$) ocurre en $2.01 \pm 0.01$ eV, en excelente acuerdo con los valores de la literatura (hematita $\approx 2.0$--$2.2$ eV; MgFe$_2$O$_4$ $\approx 1.6$--$1.9$ eV). Al ser la hematita la fase mayoritaria, su señal domina el borde superior del espectro.
+
+\end{multicols}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figs/uvvis_spectrum.png}
+    \caption{Espectro completo de reflectancia difusa UV-Vis-NIR ($200$--$2500$ nm) crudo y filtrado (mediana móvil de 9 nm, picos espurios removidos), evidenciando la baja reflectancia en el visible ($\langle R \rangle = 6.5\%$), la meseta NIR ($\approx 0.37$) y los artefactos de cambio de detector entre $695$ y $800$ nm.}
+    \label{fig:uvvis_spectrum}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figs/uvvis_tauc.png}
+    \caption{Análisis Kubelka--Munk y gráficas de Tauc directa ($n=2$, con recuadro de zoom) e indirecta ($n=1/2$). Se distinguen dos regímenes ópticos: \textbf{Regime A} (NIR, 1.10--1.45 eV, previo al ruido) y \textbf{Regime B} (interband, 1.78--2.28 eV), con dos ajustes lineales en este último correspondientes a las dos fases: espinela MgFe$_2$O$_4$ ($E_{g,1} \approx 1.70$ eV) y hematita $\alpha$-Fe$_2$O$_3$ ($E_{g,2} = 2.01$--$2.06$ eV). La zona de cambio de detector PMT/InGaAs a 1.55--1.78 eV (695--800 nm) aparece sombreada en gris.}
+    \label{fig:tauc}
+\end{figure}
+\begin{multicols}{2}
+
+\subsection{Espectroscopía Raman}
+
+El espectro Raman de la muestra recalcinada (HORIBA XploRA Plus, excitación $785\,\mathrm{nm}$ atenuada con filtro de densidad neutra al $0.1\%$ para evitar oxidación o calentamiento inducido por láser, objetivo $50\times$, $120\,\mathrm{s}$ de acumulación en $43.6$--$2520.3\,\mathrm{cm}^{-1}$) se procesó en \texttt{raman\_analysis.ipynb} mediante sustracción de línea base por mínimos cuadrados asimétricos (ALS; $\sigma_{\mathrm{ruido}} = 2.99$ cuentas en $850$--$1150\,\mathrm{cm}^{-1}$, $\mathrm{S/N} = 291.0$ en $290.3\,\mathrm{cm}^{-1}$) y deconvolución Voigt restringida fijando el ancho gaussiano instrumental a $\mathrm{FWHM}_G = 4.0\,\mathrm{cm}^{-1}$ ($R^2 = 0.99212$ en $125$--$750\,\mathrm{cm}^{-1}$; Tabla~\ref{tab:raman} y Fig.~\ref{fig:raman_voigt}).
+
+Los resultados corroboran inequívocamente la coexistencia bifásica dominada por $\alpha\text{-Fe}_2\text{O}_3$ y confirman la ausencia de fases espurias de magnetita ($\sim 668$--$670\,\mathrm{cm}^{-1}$) o maghemita\cite{sarafLowTemperatureFabrication2026,khaliqDualionEngineeredSpinel2026}:
+\begin{itemize}
+    \item \textbf{Modos de hematita y confinamiento fonónico:} se resuelven los siete modos fundamentales esperados para la simetría $D_{3d}^6$ ($2A_{1g}+5E_g$) en $222.8$, $244.3$, $290.3$ (doblete $E_g(2)+E_g(3)$), $407.4$, $493.0$ y $608.4\,\mathrm{cm}^{-1}$. Todas las bandas exhiben un corrimiento sistemático hacia menor número de onda respecto al cristal masivo ($\overline{\Delta\tilde{\nu}} = -2.96\,\mathrm{cm}^{-1}$), ensanchamiento homogéneo ($\Gamma_L = 6.79$--$15.97\,\mathrm{cm}^{-1}$) y tiempos de vida fonónicos cortos ($\tau = 0.33$--$0.78\,\mathrm{ps}$), coherentes con la dispersión en límites de dominio de cristalitos de $\sim 29\,\mathrm{nm}$ agrupados en aglomerados policristalinos de $\sim 161\,\mathrm{nm}$.
+    \item \textbf{Firma de la espinela y banda compuesta a $658\,\mathrm{cm}^{-1}$:} la espinela cúbica $\mathrm{MgFe}_2\text{O}_4$ ($A_{1g}+E_g+3T_{2g}$)\cite{khaliqDualionEngineeredSpinel2026,sarafLowTemperatureFabrication2026} se manifiesta en el modo traslacional $T_{2g}(1)$ a $185.4\,\mathrm{cm}^{-1}$, en la contribución $T_{2g}(2)$ solapada con $A_{1g}(2)$ a $493.0\,\mathrm{cm}^{-1}$ y en la envolvente ancha a $658.0\,\mathrm{cm}^{-1}$ ($\mathrm{FWHM}_V = 29.30\,\mathrm{cm}^{-1}$). La razón de alturas $I_{658}/I_{608} = 0.331$ (y de áreas $A_{658}/A_{608} = 0.558$) excede ampliamente la observada en hematita masiva ($<0.05$--$0.10$), reflejando la superposición del modo tetraédrico $A_{1g}(\mathrm{FeO}_4)$ de la espinela con el modo $E_u(\mathrm{LO})$ de hematita activado por desorden en bordes de grano; este último queda confirmado de forma independiente por su sobretono $2E_u(\mathrm{LO})$ a $1311.21 \pm 1.22\,\mathrm{cm}^{-1}$ (defecto anarmónico $+4.81\,\mathrm{cm}^{-1}$ frente a $2\tilde{\nu}_{658}$).
+    \item \textbf{Identificabilidad de la inversión catiónica (BIC):} en la ventana diagnóstica $560$--$760\,\mathrm{cm}^{-1}$ (Fig.~\ref{fig:raman_bic}), la selección por criterio de información bayesiano (BIC) favorece al modelo de 2 Voigt ($\mathrm{BIC} = 235.1$, $R^2 = 0.98917$) frente al de 3 Voigt ($\Delta\mathrm{BIC} = +12.2$, con saturación del límite inferior $\gamma_L = 3.0\,\mathrm{cm}^{-1}$) y a modelos gaussianos ($\Delta\mathrm{BIC} = +14.4$--$+20.7$). Dado que la cola lorentziana del pico en $658.0\,\mathrm{cm}^{-1}$ absorbe el hombro de $680$--$720\,\mathrm{cm}^{-1}$, no es estadísticamente válido separar un sub-pico $\mathrm{MgO}_4$ ($\sim 697\,\mathrm{cm}^{-1}$) ni cuantificar el grado de inversión $\delta$ a partir del espectro Raman sin aislar la señal de la espinela.
+\end{itemize}
+
+\end{multicols}
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Parámetros de deconvolución Voigt de las bandas Raman observadas en la muestra recalcinada ($\lambda = 785\,\mathrm{nm}$, $0.1\%$ ND, $\mathrm{FWHM}_G = 4.0\,\mathrm{cm}^{-1}$).}
+\label{tab:raman}
+\begin{tabular}{cccccc}
+\hline
+Banda & $\tilde{\nu}_0$ ($\mathrm{cm}^{-1}$) & $\Delta\tilde{\nu}$ ($\mathrm{cm}^{-1}$) & $\mathrm{FWHM}_V$ ($\mathrm{cm}^{-1}$) & $\tau$ (ps) & Asignación de fase y simetría \\
+\hline
+1 & $155.84 \pm 1.51$ & $+0.84$ & $21.48 \pm 5.54$ & $0.26$ & Borde de filtro / red externa \\
+2 & $185.43 \pm 3.48$ & $-4.57$ & $34.69 \pm 13.71$ & $0.16$ & Espinela $\mathrm{MgFe}_2\mathrm{O}_4$, $T_{2g}(1)$ \\
+3 & $222.83 \pm 0.12$ & $-2.17$ & $11.76 \pm 0.47$ & $0.51$ & Hematita $\alpha\text{-Fe}_2\text{O}_3$, $A_{1g}(1)$ \\
+4 & $244.26 \pm 0.96$ & $-0.74$ & $8.73 \pm 3.15$ & $0.78$ & Hematita $\alpha\text{-Fe}_2\text{O}_3$, $E_g(1)$ \\
+5 & $290.34 \pm 0.07$ & $-2.66$ & $14.44 \pm 0.22$ & $0.40$ & Hematita $\alpha\text{-Fe}_2\text{O}_3$, $E_g(2)+E_g(3)$ \\
+6 & $407.43 \pm 0.15$ & $-3.57$ & $12.94 \pm 0.42$ & $0.46$ & Hematita $\alpha\text{-Fe}_2\text{O}_3$, $E_g(4)$ \\
+7 & $493.01 \pm 0.94$ & $-4.99$ & $12.49 \pm 2.70$ & $0.48$ & Hematita $A_{1g}(2)$ + Espinela $T_{2g}(2)$ \\
+8 & $608.35 \pm 0.38$ & $-3.65$ & $16.98 \pm 1.19$ & $0.33$ & Hematita $\alpha\text{-Fe}_2\text{O}_3$, $E_g(5)$ \\
+9 & $658.01 \pm 1.54$ & $-1.99$ & $29.30 \pm 4.77$ & $0.18$ & Espinela $A_{1g}(\mathrm{FeO}_4)$ + Hematita $E_u(\mathrm{LO})$ \\
+10 & $1311.21 \pm 1.22$ & $-8.79$ & $83.65 \pm 3.61$ & $0.06$ & Hematita $2E_u(\mathrm{LO})$ / dos magnones \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/raman_voigt.png}
+    \caption{Deconvolución Voigt restringida del espectro Raman tras sustracción de fondo ALS: (izquierda) región de primer orden $125$--$750\,\mathrm{cm}^{-1}$ ($R^2 = 0.99212$) con residuales y asignación cromática de hematita (rojo), espinela/compuesta (azul/púrpura) y borde de filtro (gris); (derecha) sobretono de segundo orden $2E_u(\mathrm{LO})$ en $1311.21\,\mathrm{cm}^{-1}$ respecto al valor armónico $2\tilde{\nu}_{658}$.}
+    \label{fig:raman_voigt}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/raman_bic_diagnostic.png}
+    \caption{Selección de modelos por BIC en la ventana diagnóstica $560$--$760\,\mathrm{cm}^{-1}$: el ajuste parsimonioso de 2 Voigt (izquierda, $\mathrm{BIC} = 235.1$) captura la cola de $680$--$720\,\mathrm{cm}^{-1}$ mediante las alas lorentzianas, mientras que la descomposición de 3 gaussianas (derecha, $\Delta\mathrm{BIC} = +20.7$) induce una sub-banda aparente en $697\,\mathrm{cm}^{-1}$ sesgada por el solapamiento con $E_u(\mathrm{LO})$.}
+    \label{fig:raman_bic}
+\end{figure}
+\begin{multicols}{2}
 
 \subsection{Síntesis de resultados}
 
 \begin{itemize}
-    \item La muestra síntetizada por co-precipitación y calcinada a 400\ \textdegree C / 600\ \textdegree C NO es espinela pura: es una mezcla $\approx 95$--$96\%$ hematita + $\approx 4$--$5\%$ espinela MgFe$_2$O$_4$ (Rietveld de dos fases con HighScore Plus 3.0, $R_{wp}=1.46$--$1.54\%$, $\chi^2 \approx 0.52$), coherente con el color café-rojizo y las dos líneas del Tauc.
+    \item La muestra sintetizada por co-precipitación y calcinada a 400\ \textdegree C / 600\ \textdegree C NO es espinela pura: es una mezcla $\approx 95$--$96\%$ hematita + $\approx 4$--$5\%$ espinela MgFe$_2$O$_4$ (Rietveld de dos fases con HighScore Plus 3.0, $R_{wp}=1.46$--$1.54\%$, $\chi^2 \approx 0.52$), coherente con el color café-rojizo y las dos líneas del Tauc.
     \item La recalcinación a 600\ \textdegree C no altera apreciablemente la fase mayoritaria; la espinela permanece minoritaria ($\approx 4$--$5\%$ en peso), pero mejora la cristalinidad: FWHM global $0.474^\circ \rightarrow 0.275^\circ$ y cristalitos de $\approx 18$ a $\approx 29$ nm (Scherrer); la microdeformación W--H pasa a ser mensurable ($\varepsilon \approx 0.0019$).
     \item Los granos de SEM a 400\ \textdegree C (mediana $161.2$--$161.3$ nm, media $162.9$--$170.8$ nm entre \texttt{pyclesperanto} GPU y \texttt{scikit-image}) son aglomerados policristalinos de $\sim$6--9 cristalitos DRX.
-    \item Ambas representaciones de Tauc ($n=2$ y $n=1/2$) resuelven dos líneas = dos fases: espinela MgFe$_2$O$_4$ ($\approx 1.70$ eV) y hematita $\alpha$-Fe$_2$O$_3$ ($2.01$--$2.03$ eV), separadas por la zona de transición de detectores (1.55--1.78 eV).
-    \item EDS subestima el Mg (relación Fe:Mg $\approx 69:1$ vs $4.6:1$ estequiométrica); el Mg remanente está en la fase espinela detectada por DRX.
+    \item Ambas representaciones de Tauc ($n=2$ y $n=1/2$) resuelven dos líneas = dos fases: espinela MgFe$_2$O$_4$ ($\approx 1.70$ eV) y hematita $\alpha$-Fe$_2$O$_3$ ($2.01$--$2.06$ eV), separadas por la zona de transición de detectores (1.55--1.78 eV).
+    \item EDS subestima el Mg (relación Fe:Mg $\approx 69.2:1$ vs $4.60:1$ estequiométrica; Mg $0.90 \pm 0.10$ \% peso); el Mg remanente está en la fase espinela detectada por DRX.
+    \item La espectroscopía Raman confirma los siete modos de $\alpha\text{-Fe}_2\text{O}_3$ con corrimiento por confinamiento ($\overline{\Delta\tilde{\nu}} = -2.96\,\mathrm{cm}^{-1}$), bandas espinela en $185.4$, $493.0$ y $658.0\,\mathrm{cm}^{-1}$ (solapada con $E_u(\mathrm{LO})$) y ausencia de magnetita o maghemita.
 \end{itemize}
+
+\section{Degradación fotocatalítica de azul de metileno}
+\label{sec:methylene}
+
+Para evaluar la respuesta fotocatalítica del polvo bifásico en el rango visible ($E_g \approx 1.70$--$2.06\,\mathrm{eV}$)\cite{khaliqDualionEngineeredSpinel2026,agustinaSynthesisCharacterizationZnO2023,thakurManganeseFerriteBased2026}, se realizó un ensayo de decoloración de azul de metileno (AM) durante $96\,\mathrm{h}$ (23 al 27 de noviembre) comparando por duplicado vasos con catalizador suspendido ($\mathrm{H1}$, $\mathrm{H2}$) frente a controles sin catalizador ($\mathrm{C1}$, $\mathrm{C2}$) bajo iluminación ambiente/solar. La evolución óptica se cuantificó en \texttt{methylene\_colorimetry.ipynb} sobre 11 fotografías laterales validadas mediante regiones de interés en cada líquido y su referencia adyacente de papel blanco, aplicando linealización sRGB, absorbancia efectiva tipo Beer--Lambert en el canal rojo ($A_R$), corrección de balance de masa por evaporación ($100\,\mathrm{mL} \to 80$--$82\,\mathrm{mL}$) y diferencia perceptual CIELAB $\Delta E_{2000}$ (Figs.~\ref{fig:methylene_summary} y \ref{fig:methylene_series}).
+
+Los controles puros permanecieron estables a lo largo de los cuatro días ($A_R = 3.22 \pm 0.18$ en el Día 1 y $3.08 \pm 0.02$ en el Día 4), descartando fotólisis espontánea apreciable. En contraste, las soluciones con catalizador mostraron una progresiva decoloración visual y espectral:
+\begin{itemize}
+    \item \textbf{Día 1 ($\sim 24\,\mathrm{h}$, $n=6$ tomas):} la absorbancia efectiva en rojo desciende ligeramente a $A_R = 2.97 \pm 0.26$, equivalente a una degradación aparente en canal rojo de $7.8 \pm 5.2\%$ ($3.0 \pm 5.5\%$ tras corregir por evaporación; $12.1\%$ y $7.5\%$ en las tomas bajo luz difusa) y una variación de color $\Delta E_{2000} = 11.9 \pm 3.0$.
+    \item \textbf{Día 4 ($\sim 96\,\mathrm{h}$, $n=2$ tomas en luz difusa):} la absorbancia roja cae a $A_R = 1.44 \pm 0.12$, alcanzando una degradación aparente de $53.3 \pm 3.6\%$ en el canal rojo ($53.8 \pm 3.6\%$ corregida por volumen), $79.8 \pm 0.5\%$ en el canal verde ($80.0 \pm 0.5\%$ corregida por volumen) y un contraste perceptual $\Delta E_{2000} = 31.8 \pm 5.0$ frente a los controles.
+\end{itemize}
+Este comportamiento confirma que la heterounión/mezcla $\alpha\text{-Fe}_2\text{O}_3 / \mathrm{MgFe}_2\text{O}_4$ es activa para la degradación de colorantes catiónicos bajo luz ambiental sin adición de oxidantes externos fuertes, aunque la cinética lenta (escala de días) refleja la fracción minoritaria de espinela y la baja relación área/volumen del polvo aglomerado.
+
+\end{multicols}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figs/methylene_summary_plot.png}
+    \caption{Evaluación colorimétrica de la degradación de azul de metileno: (A) colocación de regiones de interés (ROIs) en líquido y papel blanco local para el Día 1 y Día 4 en luz difusa; (B) absorbancia efectiva en rojo $A_R$ entre controles y catalizador; (C) porcentaje de degradación aparente (por concentración y corregida por volumen) junto con $\Delta E_{2000}$; (D) estabilidad de los controles $\mathrm{C1}$ y $\mathrm{C2}$ pese a la evaporación.}
+    \label{fig:methylene_summary}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figs/methylene_time_series.png}
+    \caption{Evolución temporal continua durante $96\,\mathrm{h}$: (A) trayectoria de $A_R(t)$ distinguiendo luz difusa y sol directo; (B) progresión de degradación aparente en rojo/verde y $\Delta E_{2000}$; (C) estabilidad de los controles frente a la reducción de volumen de $100$ a $82\,\mathrm{mL}$.}
+    \label{fig:methylene_series}
+\end{figure}
+\begin{multicols}{2}
 
 Próximos pasos:
 \begin{itemize}
