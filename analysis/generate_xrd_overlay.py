@@ -8,6 +8,7 @@ from pathlib import Path
 # Publication-grade typography and style
 plt.rcParams['font.family'] = 'DejaVu Sans'
 plt.rcParams['font.size'] = 11
+plt.rcParams['pdf.fonttype'] = 42
 plt.rcParams['axes.linewidth'] = 1.2
 plt.rcParams['xtick.direction'] = 'in'
 plt.rcParams['ytick.direction'] = 'in'
@@ -19,7 +20,7 @@ plt.rcParams['ytick.minor.size'] = 3.5
 ROOT = Path('.').resolve()
 CIF_400 = ROOT / 'analysis/highscore/400/400.CIF'
 CIF_600 = ROOT / 'analysis/highscore/600/600.CIF'
-OUT_PNG = ROOT / 'article/figs/xrd_highscore.png'
+OUT_PDF = ROOT / 'article/figs/xrd_highscore.pdf'
 OUT_DECK = ROOT / 'slides/figs/xrd_highscore.png'
 
 def parse_cif(cif_path):
@@ -254,11 +255,11 @@ ax_ins.tick_params(labelsize=7.5)
 axes[1].indicate_inset_zoom(ax_ins, edgecolor='#37474F', alpha=0.4, lw=1.0)
 
 fig.subplots_adjust(left=0.08, right=0.98, top=0.96, bottom=0.065, hspace=0.28)
-OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
+OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
 OUT_DECK.parent.mkdir(parents=True, exist_ok=True)
-fig.savefig(OUT_PNG, dpi=300)
+fig.savefig(OUT_PDF, bbox_inches='tight')
 fig.savefig(OUT_DECK, dpi=300)
-print(f"Successfully generated {OUT_PNG} and {OUT_DECK}")
+print(f"Successfully generated {OUT_PDF} and {OUT_DECK}")
 
 # --- Generate Individual Ultra-High-Resolution Deck Hero Plots ---
 # 1. XRD1 400 °C Single Panel
