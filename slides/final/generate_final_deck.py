@@ -1805,8 +1805,8 @@ def build_slide_13_conclusions(prs: Presentation) -> None:
 
     next_steps = [
         ("01", "**Maximizar fracci\u00f3n de espinela.** Repetir la s\u00edntesis controlando con mayor precisi\u00f3n el pH y la temperatura de calcinaci\u00f3n para obtener MgFe_{2}O_{4} mayoritaria."),
-        ("02", "**Cerrar balance m\u00e1sico (ICP).** Cuantificar el Mg mediante una t\u00e9cnica sensible (ICP) para contrastar frente a la subestimaci\u00f3n de EDS (Fe:Mg \u2248 69.2 : 1)."),
-        ("03", "**Rietveld avanzado.** Refinar en HighScore Plus 3.0 incorporando orientaci\u00f3n preferida (March\u2013Dollase) y par\u00e1metros de tama\u00f1o y microdeformaci\u00f3n."),
+        ("02", "**Controles fotocatal\u00edticos y UV-Vis.** Seguir el pico de azul de metileno (664 nm) con control en oscuridad, atrapadores de radicales (\u00b7OH / *h^{+}*) y ciclos de re\u00faso."),
+        ("03", "**Magnetometr\u00eda VSM y separaci\u00f3n.** Medir curvas *M(H)* (*M_{s}*, *H_{c}*) y evaluar la recuperaci\u00f3n con im\u00e1n en agua frente a muestras enriquecidas en espinela."),
     ]
     cy = 1.98
     for idx, (num, text_n) in enumerate(next_steps):

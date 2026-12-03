@@ -153,6 +153,12 @@ Si el profesor señala la curva superior (`Magnesioferrita R060869`) y pregunta 
 - **Heterounión semiconductora:** Cuando dos semiconductores con bordes de banda escalonados ($\alpha\text{-Fe}_2\text{O}_3$ y $\text{MgFe}_2\text{O}_4$) comparten interfase, electrones y huecos fotogenerados migran hacia fases opuestas, reduciendo la recombinación y aumentando la estabilidad frente a fotocorrosión (Hou et al., 2013).
 - **Alcance honesto:** Nuestro polvo ya coexiste con ambos bordes ópticos ($1.70$ y $2.01\text{--}2.06\text{ eV}$) y muestra decoloración visible, **pero** con solo $4\text{--}5\%$ de espinela todavía no podemos demostrar separación interfacial ni recuperación magnética sin optimizar la síntesis (Lámina 13).
 
+### Lámina 13: Conclusiones integrales y hoja de ruta
+- **Próximos pasos experimentales en pantalla:**
+  1. **Maximizar fracción de espinela:** controlar pH y calcinación para obtener $\text{MgFe}_2\text{O}_4$ mayoritaria.
+  2. **Controles fotocatalíticos y UV-Vis:** seguir el pico de $664\text{ nm}$ por espectrofotometría añadiendo control en oscuridad, atrapadores de radicales y ciclos de reuso.
+  3. **Magnetometría VSM y recuperación:** medir curvas $M(H)$ y evaluar la separación magnética externa en suspensión acuosa antes y después de enriquecer la espinela.
+
 ---
 
 ## 5. Respuestas rápidas para preguntas difíciles del jurado
